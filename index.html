@@ -731,7 +731,7 @@ const CA=new Map(Object.entries({
   'No tienes permiso para subir imágenes.':'No tens permís per pujar imatges.','Logotipo guardado.':'Logotip desat.',
   'No se pudo subir el logotipo. Prueba con otra imagen.':"No s'ha pogut pujar el logotip. Prova amb una altra imatge.",
   'Logotipo quitado.':'Logotip tret.','No se pudo quitar el logotipo.':"No s'ha pogut treure el logotip.",
-  'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver los platos del día y todas las novedades.':"T'esperem a Lo Crisol, a Guissona, per esmorzar, dinar o sopar. Reserva la teva taula en un moment i segueix-nos a Instagram per veure els plats del dia i totes les novetats."
+  'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver las recomendaciones del chef Cristian y todas las novedades.':"T'esperem a Lo Crisol, a Guissona, per esmorzar, dinar o sopar. Reserva la teva taula en un moment i segueix-nos a Instagram per veure les recomanacions del xef Cristian i totes les novetats."
 }));
 const CA_REV=new Map([...CA].map(([a,b])=>[b,a]));
 const EV_CA={'Cumpleaños':'Aniversari','Comida o cena de empresa':"Dinar o sopar d'empresa",'Celebración familiar':'Celebració familiar','Otro':'Altre','Evento':'Esdeveniment'};
@@ -823,7 +823,7 @@ function setLang(l){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 
 /* ---------- Estado ---------- */
-const PRES0={logo:'/_blob/dda472410d95c4127e38be82bc431e3c',logoId:'',tel:'642 02 31 60 • 655 406 392',lugar:'Guissona · Lleida',ig:'locrisol.restaurant',texto:'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver los platos del día y todas las novedades.'};
+const PRES0={logo:'/_blob/dda472410d95c4127e38be82bc431e3c',logoId:'',tel:'642 02 31 60 • 655 406 392',lugar:'Guissona · Lleida',ig:'locrisol.restaurant',texto:'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver las recomendaciones del chef Cristian y todas las novedades.'};
 const S={mode:'init',ready:false,error:false,uid:null,admin:false,canWrite:true,ocup:{},res:{},bloq:{},grp:{},resp:{},platos:{},nombre:'Lo Crisol Restaurant',pres:{...PRES0}};
 const okIg=s=>/^[A-Za-z0-9._]{1,30}$/.test(s||'');
 const telsDe=s=>String(s||'').split(/[•·,;\/|]+/).map(x=>x.trim()).filter(Boolean);
