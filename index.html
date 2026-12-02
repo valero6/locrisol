@@ -1151,7 +1151,7 @@ function backendSupa(sb){
   const ajustes=d=>sb.from('ajustes').update(d).eq('id',1);
   return {
     async start(){
-      S.mode='supa';S.uid='yo';S.canWrite=true;PRES0.logo='';S.pres.logo='';
+      S.mode='supa';S.uid='yo';S.canWrite=true;PRES0.logo='logo.png';S.pres.logo='';
       try{await comprobarAdmin()}catch{S.admin=false}
       await recargar();
       sb.auth.onAuthStateChange(()=>{setTimeout(async()=>{try{await comprobarAdmin()}catch{S.admin=false}await recargar()},0)});
