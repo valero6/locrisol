@@ -497,8 +497,11 @@ input[type=password]{width:100%;min-height:48px;padding:10px 12px;border-radius:
     <form id="afrm" novalidate>
       <div class="field"><label for="a-email">Correo electrónico</label><input type="email" id="a-email" autocomplete="username" required></div>
       <div class="field"><label for="a-pass">Contraseña</label><input type="password" id="a-pass" autocomplete="current-password" required></div>
+      <div class="field" id="a-pass2-w" hidden><label for="a-pass2">Repite la contraseña</label><input type="password" id="a-pass2" autocomplete="new-password"><p class="hint">Mínimo 8 caracteres. Te enviaremos un correo para confirmar la cuenta.</p></div>
       <p class="msg" id="a-msg" role="alert"></p>
+      <p class="hint" id="a-ok" role="status" hidden></p>
       <button class="btn primary block" id="a-go" type="submit">Entrar</button>
+      <button class="btn link" id="a-modo" type="button">¿Primera vez? Crea tu contraseña</button>
     </form>
   </div>
 </dialog>
@@ -633,7 +636,13 @@ const CA=new Map(Object.entries({
   'Foto del plato':'Foto del plat','Vista previa de la foto del plato':'Previsualització de la foto del plat','Quitar foto':'Treure la foto',
   'Solo para el día (opcional, vacío = todos los días)':'Només per al dia (opcional, buit = tots els dies)','Publicar ahora para los clientes':'Publicar ara per als clients',
   'Guardar plato':'Desar el plat','Cancelar edición':"Cancel·lar l'edició",
-  'Cerrar':'Tancar','Acceso restaurante':'Accés restaurant','Resumen':'Resum','Mes':'Mes','Mes anterior':'Mes anterior','Mes siguiente':'Mes següent','Este mes':'Aquest mes','Imprimir':'Imprimir',
+  'Cerrar':'Tancar','Acceso restaurante':'Accés restaurant','Crear contraseña':'Crear contrasenya','Repite la contraseña':'Repeteix la contrasenya','Mínimo 8 caracteres. Te enviaremos un correo para confirmar la cuenta.':"Mínim 8 caràcters. T'enviarem un correu per confirmar el compte.",
+  '¿Primera vez? Crea tu contraseña':'Primera vegada? Crea la teva contrasenya','Ya tengo contraseña: entrar':'Ja tinc contrasenya: entrar','Crear cuenta':'Crear el compte','Creando…':'Creant…',
+  'La contraseña debe tener al menos 8 caracteres.':'La contrasenya ha de tenir almenys 8 caràcters.','Las dos contraseñas no coinciden.':'Les dues contrasenyes no coincideixen.',
+  'Cuenta creada. Te hemos enviado un correo: ábrelo y pulsa el enlace para confirmarla. Después vuelve aquí y entra con tu contraseña.':"Compte creat. T'hem enviat un correu: obre'l i prem l'enllaç per confirmar-lo. Després torna aquí i entra amb la teva contrasenya.",
+  'Este correo ya tiene cuenta. Pulsa «Ya tengo contraseña: entrar».':'Aquest correu ja té compte. Prem «Ja tinc contrasenya: entrar».','Esa contraseña es demasiado débil. Prueba con otra más larga.':'Aquesta contrasenya és massa feble. Prova-ne una de més llarga.',
+  'No se pudo crear la cuenta. Inténtalo de nuevo.':"No s'ha pogut crear el compte. Torna-ho a provar.",
+  'Resumen':'Resum','Mes':'Mes','Mes anterior':'Mes anterior','Mes siguiente':'Mes següent','Este mes':'Aquest mes','Imprimir':'Imprimir',
   'Cargando el resumen…':'Carregant el resum…','Resumen de':'Resum de','Comensales atendidos':'Comensals atesos','Media por día de servicio:':'Mitjana per dia de servei:','Con reserva':'Amb reserva',
   'Marcadas «Asistió»:':'Marcades «Assistida»:','Grupos confirmados:':'Grups confirmats:','Sin reserva':'Sense reserva','Por turno':'Per torn','Días con más comensales':'Dies amb més comensals',
   'Platos pedidos':'Plats demanats','Todavía por llegar este mes':'Encara per arribar aquest mes','Reservas confirmadas':'Reserves confirmades','Grupos confirmados':'Grups confirmats',
@@ -1157,6 +1166,12 @@ function backendSupa(sb){
       sb.auth.onAuthStateChange(()=>{setTimeout(async()=>{try{await comprobarAdmin()}catch{S.admin=false}await recargar()},0)});
       setInterval(()=>{if(!document.hidden)recargar()},20000);
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)recargar()});
+    },
+    async registrar(email,pass){
+      const r=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:location.href.split('#')[0].split('?')[0]}});
+      if(r.error)throw {code:/already|registered/i.test(r.error.message||'')?'existe':/password/i.test(r.error.message||'')?'debil':'registro'};
+      if(r.data&&r.data.session){await comprobarAdmin();await recargar()}
+      return !(r.data&&r.data.session);
     },
     async entrar(email,pass){
       const r=await sb.auth.signInWithPassword({email,password:pass});
@@ -1985,9 +2000,18 @@ function pintarPie(){
   $('#acceso').textContent=S.admin?'Cerrar sesión':'Acceso restaurante';
   $('#sesion').hidden=!S.admin;$('#sesion').textContent=S.admin?S.sesion:'';
 }
+let altaModo=false;
+function modoAlta(v){
+  altaModo=v;$('#a-pass2-w').hidden=!v;$('#a-ok').hidden=true;$('#a-msg').textContent='';
+  $('#adlg-t').textContent=v?'Crear contraseña':'Acceso restaurante';
+  $('#a-go').textContent=v?'Crear cuenta':'Entrar';
+  $('#a-modo').textContent=v?'Ya tengo contraseña: entrar':'¿Primera vez? Crea tu contraseña';
+  $('#a-pass').autocomplete=v?'new-password':'current-password';
+}
+$('#a-modo').addEventListener('click',()=>{modoAlta(!altaModo);$('#a-email').focus()});
 $('#acceso').addEventListener('click',async()=>{
   if(S.admin){try{await B.salir();toast('Sesión cerrada.')}catch{toast('No se pudo cerrar la sesión.')}return}
-  $('#a-msg').textContent='';$('#afrm').reset();$('#adlg').showModal();$('#a-email').focus();
+  $('#afrm').reset();modoAlta(false);$('#adlg').showModal();$('#a-email').focus();
 });
 $('#adlg-x').addEventListener('click',()=>$('#adlg').close());
 $('#adlg').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#adlg').close()});
@@ -1995,6 +2019,20 @@ $('#afrm').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('#a-email').value.trim(),pass=$('#a-pass').value,btn=$('#a-go');
   if(!email||!pass){$('#a-msg').textContent='Escribe tu correo y tu contraseña.';return}
+  if(altaModo){
+    $('#a-msg').textContent='';$('#a-ok').hidden=true;
+    if(pass.length<8){$('#a-msg').textContent='La contraseña debe tener al menos 8 caracteres.';return}
+    if(pass!==$('#a-pass2').value){$('#a-msg').textContent='Las dos contraseñas no coinciden.';return}
+    btn.disabled=true;btn.textContent='Creando…';
+    try{
+      const pendiente=await B.registrar(email,pass);
+      if(pendiente){$('#a-ok').textContent='Cuenta creada. Te hemos enviado un correo: ábrelo y pulsa el enlace para confirmarla. Después vuelve aquí y entra con tu contraseña.';$('#a-ok').hidden=false;$('#a-pass').value='';$('#a-pass2').value=''}
+      else if(S.admin){$('#adlg').close();tab('admin')}
+      else $('#a-msg').textContent='Esta cuenta no tiene acceso al panel del restaurante.';
+    }catch(err){$('#a-msg').textContent=err&&err.code==='existe'?'Este correo ya tiene cuenta. Pulsa «Ya tengo contraseña: entrar».':err&&err.code==='debil'?'Esa contraseña es demasiado débil. Prueba con otra más larga.':'No se pudo crear la cuenta. Inténtalo de nuevo.'}
+    finally{btn.disabled=false;btn.textContent='Crear cuenta'}
+    return;
+  }
   btn.disabled=true;btn.textContent='Entrando…';
   try{await B.entrar(email,pass);$('#adlg').close();tab('admin');toast('Has entrado en el panel del restaurante.')}
   catch(err){$('#a-msg').textContent=err&&err.code==='noadmin'?'Esta cuenta no tiene acceso al panel del restaurante.':'Correo o contraseña incorrectos.'}
