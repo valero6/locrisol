@@ -1,0 +1,2026 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>reserva de mesas lo crisol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna estrecha pensada para móvil. Cabecera, pestañas, y debajo
+   tarjetas de turno con medidor de plazas (20 segmentos = 5 comensales cada uno). */
+:root{
+  --bg:#F6EEEC; --surface:#FFFFFF; --fg:#2A1417; --muted:#6E5356; --line:#E5D3D1;
+  --accent:#7A1F2B; --on-accent:#FFFFFF; --accent-soft:#F2E0E0;
+  --almuerzo:#B7791F; --comida:#B5472F; --cena:#4B4FA3;
+  --ok:#1E7A4F; --warn:#9A5B00; --bad:#B3261E; --bad-soft:#F8E4E2; --ok-soft:#E1F1E8; --warn-soft:#F7EAD2;
+  --backdrop:rgba(10,18,14,.55);
+  --f-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#170D0F; --surface:#231416; --fg:#F3E8E8; --muted:#B89A9D; --line:#3D2629;
+  --accent:#D9848F; --on-accent:#2A0B11; --accent-soft:#3B1D22;
+  --almuerzo:#E2A94A; --comida:#E8836A; --cena:#A3A7F0;
+  --ok:#6FD3A0; --warn:#F0B35A; --bad:#F2877F; --bad-soft:#3A2220; --ok-soft:#1B3427; --warn-soft:#3A2D14;
+  --backdrop:rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#170D0F; --surface:#231416; --fg:#F3E8E8; --muted:#B89A9D; --line:#3D2629;
+  --accent:#D9848F; --on-accent:#2A0B11; --accent-soft:#3B1D22;
+  --almuerzo:#E2A94A; --comida:#E8836A; --cena:#A3A7F0;
+  --ok:#6FD3A0; --warn:#F0B35A; --bad:#F2877F; --bad-soft:#3A2220; --ok-soft:#1B3427; --warn-soft:#3A2D14;
+  --backdrop:rgba(0,0,0,.7); color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body);
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand{font:700 20px/1.1 var(--f-display);letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+.top small{color:var(--muted);font-size:13px;white-space:nowrap}
+
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.tabs button{flex:1;min-height:44px;padding:0 4px;font-size:15px;white-space:nowrap;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+
+.aviso{padding:12px 14px;border-radius:12px;background:var(--warn-soft);color:var(--fg);border:1px solid var(--line);font-size:14px}
+.aviso.err{background:var(--bad-soft)}
+
+.hero{display:flex;flex-direction:column;gap:14px;padding:6px 0 4px}
+.hero h2{font-size:clamp(34px,9vw,56px);letter-spacing:-.025em;font-weight:700}
+.hero p{color:var(--muted);max-width:46ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:600;cursor:pointer;text-align:center}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.big{min-height:60px;font-size:18px;padding:0 28px;align-self:flex-start}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--fg)}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--surface)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:22px;height:22px;flex:none}
+
+.bar-fecha{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.field>label,.field>legend,.lbl{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:0}
+input[type=date],input[type=text],input[type=tel],input[type=search],textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+textarea{resize:vertical;min-height:72px}
+.bar-fecha .field{flex:1 1 180px}
+
+.turnos{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.turnos{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.turno,.a-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.t-head{display:flex;flex-direction:column;gap:2px}
+.t-head h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.t-head h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sc);flex:none}
+.t-hor{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.meter{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+.meter i{height:12px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--sc)}
+.t-left{font-weight:600;font-variant-numeric:tabular-nums}
+.t-left.completo,.t-left.cerrado{color:var(--bad)}
+.t-left.pasado,.t-left.carga{color:var(--muted)}
+
+.sec-title{font-size:22px;margin-bottom:2px}
+.vacio{padding:22px 16px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;min-width:0}
+.res.off{opacity:.55}
+.res .r-main{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.res .r-sub{grid-column:1/-1;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.res .r-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.hora{display:inline-block;min-width:3.4em;padding:2px 8px;border-radius:8px;background:var(--accent-soft);color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.confirmada{background:var(--ok-soft);color:var(--ok)}
+.pill.asistio{background:var(--accent-soft);color:var(--fg)}
+.pill.cancelada{background:var(--bad-soft);color:var(--bad)}
+
+.a-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.a-head .field{flex:1 1 170px}
+.a-nav{display:flex;gap:8px}
+.a-resumen{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.a-resumen{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.a-card .num{font:700 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.a-card .num span{font:500 15px var(--f-body);color:var(--muted)}
+.grupo{display:flex;flex-direction:column;gap:10px}
+.grupo h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.grupo h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sc)}
+.ajustes{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ajustes .field{flex:1 1 220px}
+
+dialog{border:0;padding:0;background:var(--surface);color:var(--fg);width:100%;max-width:560px;max-height:94dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:var(--backdrop)}
+@media(min-width:640px){dialog{margin:auto;border-radius:22px}}
+.dlg-in{padding:20px max(20px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.dlg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dlg-bar h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:24px;line-height:1;cursor:pointer}
+form{display:flex;flex-direction:column;gap:16px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:480px){.opts{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+.opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;min-width:0}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt:has(input:checked){border-color:var(--sc);box-shadow:inset 0 0 0 1.5px var(--sc);background:var(--accent-soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.o-n{font-weight:700;display:flex;align-items:center;gap:8px}
+.o-n::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sc)}
+.o-h,.o-s{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;min-width:72px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:24px;cursor:pointer}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+.stepper output{min-width:56px;text-align:center;font:700 28px var(--f-display);font-variant-numeric:tabular-nums}
+.hint{font-size:14px;color:var(--muted)}
+.msg{min-height:1.4em;color:var(--bad);font-weight:500}
+.ok-box{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ok-box .cod{font:700 38px var(--f-display);letter-spacing:.12em;padding:8px 16px;border-radius:12px;background:var(--accent-soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:min(92vw,420px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;z-index:50}
+@media(prefers-reduced-motion:no-preference){.btn,.tabs button{transition:background .15s,border-color .15s}}
+
+input[type=number],input[type=email],select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.tabs button{padding:0 6px;font-size:14px}
+.badge{display:inline-flex;min-width:20px;height:20px;padding:0 6px;margin-left:6px;align-items:center;justify-content:center;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sub{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.sub button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.sub button[aria-selected="true"]{background:var(--accent-soft);color:var(--fg)}
+.pill.solicitada{background:var(--warn-soft);color:var(--warn)}
+.pill.presupuestada{background:var(--accent-soft);color:var(--fg)}
+.pill.aceptada{background:var(--ok-soft);color:var(--ok)}
+.pill.rechazada{background:var(--bad-soft);color:var(--bad)}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.gcard.off{opacity:.6}
+.g-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.g-top h3{font-size:20px;overflow-wrap:anywhere}
+.g-sub{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.g-info{font-weight:500}
+.need{color:var(--bad);font-weight:700;font-size:13px}
+.presu{border:1.5px solid var(--accent);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--accent-soft)}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.p-imp{font:700 28px var(--f-display);font-variant-numeric:tabular-nums}
+.p-det{white-space:pre-wrap;overflow-wrap:anywhere}
+.hilo{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;padding:4px 2px}
+.bub{max-width:85%;padding:8px 12px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line)}
+.bub.yo{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bub .quien{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.presu-form{display:flex;flex-direction:column;gap:10px;padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.btn.link{background:none;border:0;padding:0;min-height:40px;color:var(--accent);text-decoration:underline;font-weight:600;align-self:flex-start;text-align:left}
+.g-actions{display:flex;flex-wrap:wrap;gap:8px}
+.com{display:inline-flex;align-items:baseline;gap:4px;padding:2px 10px;margin-right:8px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.com small{font-size:11px;font-weight:600;letter-spacing:.02em}
+.grupo h3 .hint{font:500 14px var(--f-body);margin-left:4px}
+
+/* móvil: pestañas, fechas y tarjetas compactas */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tabs button{position:relative;min-width:0;padding:4px 2px;font-size:13.5px;line-height:1.1;white-space:normal;min-height:48px}
+.tabs .badge{position:absolute;top:3px;right:3px;margin:0;min-width:18px;height:18px;padding:0 5px;font-size:11px}
+.bar-fecha{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.bar-fecha .field{grid-column:1/-1}
+.a-head{display:grid;grid-template-columns:1fr;gap:10px}
+.a-nav{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}
+.a-head .btn{width:100%}
+@media(min-width:600px){
+  .bar-fecha{grid-template-columns:minmax(0,1fr) auto auto}.bar-fecha .field{grid-column:auto}
+  .a-head{grid-template-columns:minmax(0,1fr) auto auto;align-items:end}
+  .a-nav{display:flex}.a-head .btn{width:auto}
+}
+.a-card,.turno{padding:14px;gap:10px}
+.a-card .t-head{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:10px}
+.a-card .t-head h3{font-size:20px}
+.a-card .num{font-size:26px}
+.a-card .btn{align-self:flex-start}
+.g-top{flex-wrap:wrap}
+.g-top h3{flex:1 1 150px;font-size:18px}
+.res{grid-template-columns:minmax(0,1fr) auto}
+.r-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.r-chips .hora,.r-chips .com{margin:0}
+.res .r-main{font-size:17px}
+.t-left.abierto{color:var(--ok)}
+.plform{display:flex;flex-direction:column;gap:10px;padding:14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface)}
+.plform h3{font-size:18px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pcard .p-tipo{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pcard h3{font-size:20px;overflow-wrap:anywhere}
+.pcard .p-precio{font:700 20px var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.platos-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.platos-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.plsum{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plsum:last-child{border-bottom:0}
+.plsum strong{white-space:nowrap;text-align:right}
+.pl-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--line)}
+.pl-prev{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pl-prev img{width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+input[type=file]{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);color:var(--fg)}
+.pax{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.pax .px{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.pax .px:active:not(:disabled){background:rgba(127,127,127,.35)}
+.pax .px:disabled{opacity:.3;cursor:not-allowed}
+.pax .pn{min-width:84px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pax .pn small{margin-left:4px;font-size:11px;font-weight:600}
+.pax .px{width:44px;height:44px}
+.aj{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.aj-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.aj-row .btn{min-width:48px;padding:0 10px}
+.a-ayuda{padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:14px}
+.g-pax{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* Carta de presentación del local */
+.carta{--oro:#8A6526;--oro1:#B8893A;--oro2:#7A561C;--on-oro:#FFFFFF;background:transparent;border:1.5px solid color-mix(in srgb,var(--oro) 45%,transparent);color:var(--oro);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.carta .c-kick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.carta .c-nom{font-size:clamp(30px,8vw,44px);letter-spacing:-.02em;overflow-wrap:anywhere;background:linear-gradient(180deg,var(--oro1),var(--oro2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.carta .c-txt{max-width:54ch;opacity:.92;white-space:pre-line;overflow-wrap:anywhere}
+.c-hor{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--oro) 35%,transparent)}
+.c-hor dt{font-weight:700}
+.c-hor dd{margin:0;font-variant-numeric:tabular-nums;opacity:.9}
+.carta .c-ig{color:var(--oro);border-color:color-mix(in srgb,var(--oro) 55%,transparent);text-decoration:none;overflow-wrap:anywhere}
+.carta .c-ig:hover{border-color:var(--oro)}
+.carta .c-ig.tel{background:var(--oro);color:var(--on-oro);border-color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .carta{--oro:#E6C27A;--oro1:#F5DB9C;--oro2:#C99A4B;--on-oro:#2A0B11}}
+:root[data-theme="dark"] .carta{--oro:#E6C27A;--oro1:#F5DB9C;--oro2:#C99A4B;--on-oro:#2A0B11}
+.c-links{display:flex;flex-wrap:wrap;gap:8px}
+.carta :focus-visible{outline-color:var(--oro)}
+.carta .c-ig svg{width:20px;height:20px}
+.ajustes h3{flex:1 1 100%;font-size:18px}
+.ajustes .field.full{flex:1 1 100%}
+/* Anagrama en la cabecera */
+.top{align-items:center}
+.brand-w{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;display:block;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.logo svg,.logo img{width:100%;height:100%;display:block;object-fit:cover}
+/* Bloques internos siempre a todo el ancho (evita listas encogidas y centradas) */
+.wrap .wrap{width:100%;max-width:none;margin:0}
+.ajustes textarea{min-height:140px}
+/* Móvil: más limpio y legible */
+@media(max-width:600px){
+  body{padding-top:14px}
+  .wrap{gap:16px}
+  .top small{display:none}
+  .brand{font-size:19px}
+  .tabs button{font-size:13px}
+  .carta{padding:20px 18px;border-radius:18px;gap:10px}
+  .carta .c-nom{font-size:30px}
+  .carta .c-txt{font-size:15px;line-height:1.5}
+  .c-hor{font-size:14px;gap:6px 12px}
+  .hero{gap:10px;padding:0}
+  .hero h2{font-size:30px}
+  .hero p{font-size:15px}
+  .btn.big{width:100%;align-self:stretch;min-height:56px;font-size:17px}
+  .turno{gap:8px}
+  .t-head h3{font-size:21px}
+  .sec-title{font-size:20px}
+  .a-card .aj-row{gap:6px}
+  .aj-row .btn{min-width:44px}
+  .ajustes{padding:14px;gap:12px}
+  .ajustes .btn{width:100%}
+  .dlg-bar h2{font-size:23px}
+}
+/* Selector de idioma */
+.top-r{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.lang button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13px var(--f-body);cursor:pointer;white-space:nowrap}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+@media(max-width:380px){.lang button{padding:0 9px;font-size:12.5px}}
+/* Cabecera: solo el anagrama, grande y centrado */
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.top{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.top-r{align-self:flex-end}
+.brand-w{justify-content:center}
+.logo{width:140px;height:140px;box-shadow:0 0 0 1px var(--line),0 6px 24px rgba(0,0,0,.08)}
+/* Tema Lo Crisol: fondo rojizo y letras doradas (igual en modo claro y oscuro) */
+:root:is(*,[data-theme]){
+  --bg:#5A1119; --surface:#6E1A23; --fg:#E9C873; --muted:#CDA85A; --line:#8C3540;
+  --accent:#E2B95C; --on-accent:#3E0A10; --accent-soft:#82262F;
+  --almuerzo:#F0C062; --comida:#F29A7E; --cena:#B9BCF5;
+  --ok:#8FE0B4; --warn:#F5C36E; --bad:#FFB0A6; --bad-soft:#7A1E24; --ok-soft:#2E4A30; --warn-soft:#6E3A1A;
+  --backdrop:rgba(20,0,4,.72); color-scheme:dark}
+:root:is(*,[data-theme]) .carta{--oro:#E9C873;--oro1:#F7DE9E;--oro2:#CFA24E;--on-oro:#3E0A10}
+.badge{color:#3E0A10;background:#FFB0A6}
+input[type=password]{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding-top:12px;border-top:1px solid var(--line)}
+.pie .btn.link{align-self:center;font-size:14px}
+@media print{
+  :root,:root:is(*,[data-theme]){--bg:#fff;--surface:#fff;--fg:#111;--muted:#444;--line:#ccc;--accent-soft:#f2f2f2}
+  body{background:#fff;color:#111}
+  .top,.tabs,.sub,#aviso,.pie,#inc-form,#a-mes .a-head,[data-inc-borrar],#v-reservar,#v-mis,#v-grupos,#a-dia,#a-grupos,#a-platos,.toast{display:none!important}
+  .a-card,.gcard{break-inside:avoid}
+}
+@media(min-width:600px){.top{padding-top:4px}.top-r{position:absolute;top:0;right:0}.logo{width:170px;height:170px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand-w"><span class="logo" id="logo" aria-hidden="true"></span><h1 class="brand sr" id="nombre">Lo Crisol Restaurant</h1></div>
+    <div class="top-r">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">Castellano</button>
+        <button type="button" data-lang="ca" aria-pressed="false">Català</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" id="tab-reservar" aria-selected="true" data-tab="reservar">Reservar</button>
+    <button role="tab" id="tab-mis" aria-selected="false" data-tab="mis">Mis reservas</button>
+    <button role="tab" id="tab-grupos" aria-selected="false" data-tab="grupos">Grupos</button>
+    <button role="tab" id="tab-admin" aria-selected="false" data-tab="admin" hidden>Panel<span class="badge" id="badge-g" hidden></span></button>
+  </nav>
+
+  <div id="aviso" class="aviso" hidden role="status"></div>
+
+  <!-- CLIENTE: reservar -->
+  <section id="v-reservar" class="wrap" style="gap:20px">
+    <article class="carta" aria-labelledby="c-nom">
+      <p class="c-kick" id="c-lugar"></p>
+      <h2 class="c-nom" id="c-nom"></h2>
+      <p class="c-txt" id="c-txt" data-i18n-exact></p>
+      <dl class="c-hor" id="c-hor"></dl>
+      <div class="c-links">
+      <span id="c-tels" style="display:contents"></span>
+      <a class="btn ghost sm c-ig" id="c-ig" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        <span id="c-ig-t"></span>
+      </a>
+      </div>
+    </article>
+    <div class="hero">
+      <h2>Reserva tu mesa</h2>
+      <p>Elige almuerzo, comida o cena. Tu reserva se confirma al momento.</p>
+      <button class="btn primary big" id="btnReservar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Reservar mesa
+      </button>
+    </div>
+
+    <div class="bar-fecha">
+      <div class="field"><label for="fecha">Ver plazas del día</label><input type="date" id="fecha"></div>
+      <button class="btn ghost" type="button" data-dia="0">Hoy</button>
+      <button class="btn ghost" type="button" data-dia="1">Mañana</button>
+    </div>
+    <div id="turnos" class="turnos"></div>
+    <p class="hint">La cena se sirve solo los viernes y los sábados.</p>
+    <div id="platos-home" hidden>
+      <h2 class="sec-title">Nuestros platos</h2>
+      <p class="hint">Recomendaciones del chef Cristian y platos de temporada. Puedes elegir tu plato al hacer la reserva.</p>
+      <div id="ph-lista" class="platos-grid" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- CLIENTE: mis reservas -->
+  <section id="v-mis" hidden>
+    <h2 class="sec-title">Mis reservas</h2>
+    <ul id="mis-lista" class="lista" style="margin-top:12px"></ul>
+  </section>
+
+  <!-- CLIENTE: grupos grandes -->
+  <section id="v-grupos" class="wrap" hidden style="gap:16px">
+    <div class="hero">
+      <h2>Grupos y celebraciones</h2>
+      <p>¿Sois 10 o más? Cuéntanos qué necesitáis y el restaurante os enviará un presupuesto. Podéis hablar aquí mismo hasta llegar a un buen acuerdo.</p>
+      <button class="btn primary big" id="g-nuevo" type="button">Pedir presupuesto</button>
+    </div>
+    <div id="g-lista" class="wrap" style="gap:14px"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="wrap" hidden style="gap:20px">
+    <div class="sub" role="tablist" aria-label="Panel">
+      <button type="button" role="tab" data-sub="dia" aria-selected="true">Reservas</button>
+      <button type="button" role="tab" data-sub="grupos" aria-selected="false">Grupos<span class="badge" id="badge-g2" hidden></span></button>
+      <button type="button" role="tab" data-sub="platos" aria-selected="false">Platos</button>
+      <button type="button" role="tab" data-sub="mes" aria-selected="false">Resumen</button>
+    </div>
+    <div id="a-mes" class="wrap" hidden style="gap:18px">
+      <div class="a-head">
+        <div class="field"><label for="m-mes">Mes</label><input type="month" id="m-mes"></div>
+        <div class="a-nav">
+          <button class="btn ghost" type="button" data-ames="-1" aria-label="Mes anterior">←</button>
+          <button class="btn ghost" type="button" data-ames="0">Este mes</button>
+          <button class="btn ghost" type="button" data-ames="1" aria-label="Mes siguiente">→</button>
+        </div>
+        <button class="btn ghost" type="button" id="m-print">Imprimir</button>
+      </div>
+      <div id="m-cuerpo" class="wrap" style="gap:18px"><p class="hint">Cargando el resumen…</p></div>
+      <form id="inc-form" class="plform" novalidate hidden>
+        <h3>Anotar una incidencia</h3>
+        <div class="row2">
+          <div class="field"><label for="inc-fecha">Día</label><input type="date" id="inc-fecha" required></div>
+          <div class="field"><label for="inc-turno">Turno</label><select id="inc-turno"><option value="">Todo el día</option><option value="almuerzo">Almuerzo</option><option value="comida">Comida</option><option value="cena">Cena</option></select></div>
+        </div>
+        <div class="field"><label for="inc-texto">Qué pasó</label><textarea id="inc-texto" maxlength="500" rows="3" placeholder="Avería, queja de un cliente, falta de producto…"></textarea></div>
+        <p class="msg" id="inc-msg" role="alert"></p>
+        <button class="btn primary" type="submit">Guardar incidencia</button>
+      </form>
+    </div>
+    <div id="a-dia" class="wrap" style="gap:20px">
+    <div class="a-head">
+      <div class="field"><label for="a-fecha">Día</label><input type="date" id="a-fecha"></div>
+      <div class="a-nav">
+        <button class="btn ghost" type="button" data-adia="-1" aria-label="Día anterior">←</button>
+        <button class="btn ghost" type="button" data-adia="0">Hoy</button>
+        <button class="btn ghost" type="button" data-adia="1" aria-label="Día siguiente">→</button>
+      </div>
+      <button class="btn primary" type="button" id="a-nueva">Nueva reserva</button>
+    </div>
+    <div id="a-resumen" class="a-resumen"></div>
+    <div id="a-platos-sum"></div>
+    <div class="field"><label for="a-q">Buscar por nombre, teléfono o código</label><input type="search" id="a-q" autocomplete="off"></div>
+    <p class="a-ayuda"><strong>Comensales:</strong> en cada reserva toca <strong>−</strong> o <strong>+</strong> para cambiar cuántos son. En cada turno, «Comensales sin reserva» suma a quien llega sin reservar.</p>
+    <div id="a-lista" class="wrap" style="gap:18px"></div>
+    <div class="ajustes">
+      <h3>Presentación del local</h3>
+      <div class="field full"><label for="a-logo">Logotipo (anagrama)</label><input type="file" id="a-logo" accept="image/*"><p class="hint">Mejor una imagen cuadrada. Si quitas la tuya, vuelve el anagrama de Lo Crisol.</p><button type="button" class="btn sm ghost danger" id="a-logo-quitar" hidden>Quitar logotipo</button></div>
+      <div class="field"><label for="a-nombre">Nombre del restaurante</label><input type="text" id="a-nombre" maxlength="50"></div>
+      <div class="field"><label for="a-lugar">Localidad</label><input type="text" id="a-lugar" maxlength="60"></div>
+      <div class="field"><label for="a-telc">Teléfono de contacto</label><input type="text" id="a-telc" inputmode="tel" maxlength="80" placeholder="642 02 31 60 • 655 406 392"><p class="hint">Puedes poner varios separados por • o por comas.</p></div>
+      <div class="field"><label for="a-ig">Usuario de Instagram</label><input type="text" id="a-ig" maxlength="40" placeholder="locrisol.restaurant"></div>
+      <div class="field full"><label for="a-texto">Texto de presentación</label><textarea id="a-texto" maxlength="600" rows="4"></textarea></div>
+      <button class="btn primary" type="button" id="a-guardar">Guardar presentación</button>
+    </div>
+    </div>
+    <div id="a-grupos" class="wrap" hidden style="gap:16px">
+      <div id="ag-lista" class="wrap" style="gap:16px"></div>
+    </div>
+    <div id="a-platos" class="wrap" hidden style="gap:16px">
+      <form id="pl-form" class="plform" novalidate>
+        <h3 id="pl-ft">Publicar un plato</h3>
+        <input type="hidden" id="pl-id">
+        <fieldset class="field"><legend>Tipo de plato</legend>
+          <div class="chips" id="pl-tipo">
+            <label class="chip"><input type="radio" name="pl-tipo" value="dia" checked>Recomendación del chef Cristian</label>
+            <label class="chip"><input type="radio" name="pl-tipo" value="temporada">Plato de temporada</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="pl-nombre">Nombre del plato</label><input type="text" id="pl-nombre" maxlength="60" required></div>
+        <div class="field"><label for="pl-desc">Descripción (opcional)</label><textarea id="pl-desc" maxlength="240" rows="3" placeholder="Ingredientes, acompañamiento, alérgenos…"></textarea></div>
+        <div class="field">
+          <label for="pl-foto">Foto del plato</label>
+          <input type="file" id="pl-foto" accept="image/*">
+          <div id="pl-prev" class="pl-prev" hidden>
+            <img id="pl-prev-img" alt="Vista previa de la foto del plato">
+            <button type="button" class="btn sm ghost danger" id="pl-quitar">Quitar foto</button>
+          </div>
+        </div>
+        <div class="field" id="pl-fecha-w"><label for="pl-fecha">Solo para el día (opcional, vacío = todos los días)</label><input type="date" id="pl-fecha"></div>
+        <label class="chk"><input type="checkbox" id="pl-pub" checked> Publicar ahora para los clientes</label>
+        <p class="msg" id="pl-msg" role="alert"></p>
+        <div class="g-actions"><button class="btn primary" type="submit" id="pl-go">Guardar plato</button><button class="btn ghost" type="button" id="pl-cancel" hidden>Cancelar edición</button></div>
+      </form>
+      <div id="pl-lista" class="wrap" style="gap:12px"></div>
+    </div>
+  </section>
+  <footer class="pie" id="pie" hidden>
+    <button class="btn link" id="acceso" type="button">Acceso restaurante</button>
+    <span class="hint" id="sesion" hidden></span>
+  </footer>
+</div>
+
+<dialog id="adlg" aria-labelledby="adlg-t">
+  <div class="dlg-in">
+    <div class="dlg-bar"><h2 id="adlg-t">Acceso restaurante</h2><button class="x" id="adlg-x" type="button" aria-label="Cerrar">×</button></div>
+    <form id="afrm" novalidate>
+      <div class="field"><label for="a-email">Correo electrónico</label><input type="email" id="a-email" autocomplete="username" required></div>
+      <div class="field"><label for="a-pass">Contraseña</label><input type="password" id="a-pass" autocomplete="current-password" required></div>
+      <p class="msg" id="a-msg" role="alert"></p>
+      <button class="btn primary block" id="a-go" type="submit">Entrar</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-in">
+    <div class="dlg-bar"><h2 id="dlg-t">Reservar mesa</h2><button class="x" id="dlg-x" type="button" aria-label="Cerrar">×</button></div>
+    <form id="frm" novalidate>
+      <div class="field"><label for="f-fecha">Día</label><input type="date" id="f-fecha" required></div>
+      <fieldset class="field"><legend>Turno</legend><div id="f-turnos" class="opts"></div></fieldset>
+      <fieldset class="field"><legend>Hora de llegada</legend><div id="f-horas" class="chips"></div></fieldset>
+      <div class="field">
+        <span class="lbl" id="n-lbl">Comensales</span>
+        <div class="stepper" role="group" aria-labelledby="n-lbl">
+          <button type="button" id="n-menos" aria-label="Un comensal menos">−</button>
+          <output id="n-val" aria-live="polite">2</output>
+          <button type="button" id="n-mas" aria-label="Un comensal más">+</button>
+        </div>
+        <p class="hint" id="n-hint"></p>
+        <button class="btn link" type="button" id="d-grupo">¿Sois 10 o más? Pide presupuesto para grupos</button>
+      </div>
+      <fieldset class="field" id="f-plato-w" hidden>
+        <legend>Plato (opcional)</legend>
+        <div id="f-platos" class="opts"></div>
+        <div class="field" id="f-pcant-w" hidden><label for="f-pcant">¿Cuántos platos?</label><select id="f-pcant"></select></div>
+      </fieldset>
+      <div class="field"><label for="f-nombre">Nombre</label><input type="text" id="f-nombre" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="f-tel">Teléfono</label><input type="tel" id="f-tel" inputmode="tel" autocomplete="tel" maxlength="20" required><p class="hint">Necesitamos tu nombre y tu teléfono para poder avisarte si hay algún cambio en tu reserva.</p></div>
+      <div class="field"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" maxlength="200" placeholder="Alergias, trona, celebración…"></textarea></div>
+      <p class="msg" id="f-msg" role="alert"></p>
+      <button class="btn primary block" id="f-go" type="submit">Confirmar reserva</button>
+    </form>
+    <div id="ok" class="ok-box" hidden>
+      <p id="ok-t" style="font-weight:600"></p>
+      <div class="cod" id="ok-cod"></div>
+      <p class="hint" id="ok-d"></p>
+      <button class="btn primary block" id="ok-x" type="button">Listo</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="gdlg" aria-labelledby="gdlg-t">
+  <div class="dlg-in">
+    <div class="dlg-bar"><h2 id="gdlg-t">Pedir presupuesto</h2><button class="x" id="gdlg-x" type="button" aria-label="Cerrar">×</button></div>
+    <form id="gfrm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="g-fecha">Día</label><input type="date" id="g-fecha" required></div>
+        <div class="field"><label for="g-n">Comensales</label><input type="number" id="g-n" min="10" max="100" inputmode="numeric" value="12" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="g-turno">Turno</label><select id="g-turno"></select></div>
+        <div class="field"><label for="g-hora">Hora aproximada</label><select id="g-hora"></select></div>
+      </div>
+      <p class="hint">La cena solo está disponible los viernes y los sábados.</p>
+      <div class="field"><label for="g-tipo">Tipo de evento</label>
+        <select id="g-tipo"><option>Cumpleaños</option><option>Comida o cena de empresa</option><option>Celebración familiar</option><option>Otro</option></select></div>
+      <div class="field"><label for="g-nombre">Nombre</label><input type="text" id="g-nombre" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="g-tel">Teléfono</label><input type="tel" id="g-tel" inputmode="tel" autocomplete="tel" maxlength="20" required><p class="hint">Lo usaremos para llamarte y hablar del presupuesto.</p></div>
+      <div class="field"><label for="g-notas">¿Qué necesitáis? (opcional)</label><textarea id="g-notas" maxlength="500" placeholder="Tipo de menú, alergias, presupuesto orientativo por persona, decoración…"></textarea></div>
+      <p class="msg" id="g-msg" role="alert"></p>
+      <button class="btn primary block" id="g-go" type="submit">Enviar solicitud</button>
+    </form>
+    <div id="g-ok" class="ok-box" hidden>
+      <p style="font-weight:600">Solicitud enviada.</p>
+      <p class="hint">El restaurante revisará tu petición y te enviará un presupuesto. Lo verás en la pestaña Grupos, donde también podréis escribiros.</p>
+      <button class="btn primary block" id="g-ok-x" type="button">Listo</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+'use strict';
+/* ---------- Configuración del restaurante ---------- */
+const CAP=100;      // comensales máximos por turno y día
+const MAXP=20;      // máximo de comensales en una sola reserva
+const TURNOS=[
+  {id:'almuerzo',nombre:'Almuerzo',ini:'10:00',fin:'12:30',horas:['10:00','10:30','11:00','11:30','12:00']},
+  {id:'comida',  nombre:'Comida',  ini:'13:00',fin:'16:00',horas:['13:00','13:30','14:00','14:30','15:00','15:30']},
+  {id:'cena',    nombre:'Cena',    ini:'20:00',fin:'23:00',horas:['20:00','20:30','21:00','21:30','22:00','22:30'],dias:[5,6]} // dias: 0=domingo ... 5=viernes, 6=sábado
+];
+const ESTADOS={confirmada:'Confirmada',asistio:'Asistió',cancelada:'Cancelada'};
+const GRUPO_MIN=10;  // a partir de aquí se recomienda pedir presupuesto
+const ESTG={solicitada:'Pendiente de presupuesto',presupuestada:'Presupuesto enviado',aceptada:'Aceptado',confirmada:'Confirmada',rechazada:'Rechazada',cancelada:'Cancelada'};
+const eur=n=>new Intl.NumberFormat(loc(),{style:'currency',currency:'EUR'}).format(n);
+
+/* ---------- Utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hoy=()=>ymd(new Date());
+const addDias=(f,n)=>{const d=new Date(f+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const okFecha=f=>/^\d{4}-\d{2}-\d{2}$/.test(f||'');
+const fmtLargo=f=>new Date(f+'T12:00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+const fmtCorto=f=>new Date(f+'T12:00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+const minutos=h=>{const [a,b]=h.split(':');return (+a)*60+(+b)};
+const ahoraMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const turnoDe=id=>TURNOS.find(t=>t.id===id);
+const abreEn=(t,f)=>!t.dias||!okFecha(f)||t.dias.includes(new Date(f+'T12:00:00').getDay());
+const turnosDe=f=>TURNOS.filter(t=>abreEn(t,f));
+const codigo=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const v=crypto.getRandomValues(new Uint8Array(6));for(const x of v)s+=a[x%a.length];return s};
+
+/* ---------- Idioma: castellano / catalán ----------
+   La página se escribe en castellano; en modo catalán un observador traduce
+   los textos y atributos visibles. No cambia datos ni funcionamiento. */
+let LANG='es';
+try{const s=localStorage.getItem('locrisol-lang');if(s==='ca'||s==='es')LANG=s;else if(/^ca\b/i.test(navigator.language||''))LANG='ca'}catch{}
+function loc(){return LANG==='ca'?'ca-ES':'es-ES'}
+const DIAS_CA=['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
+const CA=new Map(Object.entries({
+  'Reservas online':'Reserves en línia','Reservar':'Reservar','Mis reservas':'Les meves reserves','Grupos':'Grups','Panel':'Panell','Secciones':'Seccions',
+  'Reserva tu mesa':'Reserva la teva taula','Elige almuerzo, comida o cena. Tu reserva se confirma al momento.':"Tria esmorzar, dinar o sopar. La teva reserva es confirma a l'instant.",
+  'Reservar mesa':'Reservar taula','Ver plazas del día':'Veure places del dia','Hoy':'Avui','Mañana':'Demà',
+  'La cena se sirve solo los viernes y los sábados.':'El sopar només se serveix els divendres i els dissabtes.',
+  'Nuestros platos':'Els nostres plats','Recomendaciones del chef Cristian y platos de temporada. Puedes elegir tu plato al hacer la reserva.':'Recomanacions del xef Cristian i plats de temporada. Pots triar el teu plat en fer la reserva.',
+  'Grupos y celebraciones':'Grups i celebracions',
+  '¿Sois 10 o más? Cuéntanos qué necesitáis y el restaurante os enviará un presupuesto. Podéis hablar aquí mismo hasta llegar a un buen acuerdo.':'Sou 10 o més? Expliqueu-nos què necessiteu i el restaurant us enviarà un pressupost. Podeu parlar aquí mateix fins a arribar a un bon acord.',
+  'Pedir presupuesto':'Demanar pressupost','Reservas':'Reserves','Platos':'Plats','Día':'Dia','Día anterior':'Dia anterior','Día siguiente':'Dia següent','Nueva reserva':'Nova reserva',
+  'Buscar por nombre, teléfono o código':'Cerca per nom, telèfon o codi','Comensales:':'Comensals:','en cada reserva toca':'a cada reserva toca',
+  'para cambiar cuántos son. En cada turno, «Comensales sin reserva» suma a quien llega sin reservar.':'per canviar quants són. A cada torn, «Comensals sense reserva» suma qui arriba sense reservar.',
+  'Presentación del local':'Presentació del local','Logotipo (anagrama)':'Logotip (anagrama)',
+  'Mejor una imagen cuadrada. Si quitas la tuya, vuelve el anagrama de Lo Crisol.':"Millor una imatge quadrada. Si treus la teva, torna l'anagrama de Lo Crisol.",
+  'Quitar logotipo':'Treure el logotip','Nombre del restaurante':'Nom del restaurant','Localidad':'Localitat','Teléfono de contacto':'Telèfon de contacte',
+  'Puedes poner varios separados por • o por comas.':'Pots posar-ne diversos separats per • o per comes.','Usuario de Instagram':"Usuari d'Instagram",
+  'Texto de presentación':'Text de presentació','Guardar presentación':'Desar la presentació',
+  'Publicar un plato':'Publicar un plat','Tipo de plato':'Tipus de plat','Recomendación del chef Cristian':'Recomanació del xef Cristian','Plato de temporada':'Plat de temporada',
+  'Nombre del plato':'Nom del plat','Descripción (opcional)':'Descripció (opcional)','Ingredientes, acompañamiento, alérgenos…':'Ingredients, acompanyament, al·lèrgens…',
+  'Foto del plato':'Foto del plat','Vista previa de la foto del plato':'Previsualització de la foto del plat','Quitar foto':'Treure la foto',
+  'Solo para el día (opcional, vacío = todos los días)':'Només per al dia (opcional, buit = tots els dies)','Publicar ahora para los clientes':'Publicar ara per als clients',
+  'Guardar plato':'Desar el plat','Cancelar edición':"Cancel·lar l'edició",
+  'Cerrar':'Tancar','Acceso restaurante':'Accés restaurant','Resumen':'Resum','Mes':'Mes','Mes anterior':'Mes anterior','Mes siguiente':'Mes següent','Este mes':'Aquest mes','Imprimir':'Imprimir',
+  'Cargando el resumen…':'Carregant el resum…','Resumen de':'Resum de','Comensales atendidos':'Comensals atesos','Media por día de servicio:':'Mitjana per dia de servei:','Con reserva':'Amb reserva',
+  'Marcadas «Asistió»:':'Marcades «Assistida»:','Grupos confirmados:':'Grups confirmats:','Sin reserva':'Sense reserva','Por turno':'Per torn','Días con más comensales':'Dies amb més comensals',
+  'Platos pedidos':'Plats demanats','Todavía por llegar este mes':'Encara per arribar aquest mes','Reservas confirmadas':'Reserves confirmades','Grupos confirmados':'Grups confirmats',
+  'Incidencias':'Incidències','Sin incidencias este mes.':'Sense incidències aquest mes.','Reservas canceladas':'Reserves cancel·lades','Reservas pasadas sin marcar «Asistió»':'Reserves passades sense marcar «Assistida»',
+  'Grupos cancelados o rechazados':'Grups cancel·lats o rebutjats','Turno cerrado':'Torn tancat','Aforo completo':'Aforament complet','Anotadas por el restaurante':'Anotades pel restaurant','Borrar':'Esborrar',
+  'Anotar una incidencia':'Anotar una incidència','Todo el día':'Tot el dia','Qué pasó':'Què va passar','Avería, queja de un cliente, falta de producto…':"Avaria, queixa d'un client, falta de producte…",
+  'Guardar incidencia':'Desar la incidència','Incidencia guardada.':'Incidència desada.','Incidencia borrada.':'Incidència esborrada.','No se pudo borrar la incidencia.':"No s'ha pogut esborrar la incidència.",
+  'Elige el día de la incidencia.':'Tria el dia de la incidència.','Escribe qué pasó.':'Escriu què va passar.','No se pudo guardar la incidencia. Inténtalo de nuevo.':"No s'ha pogut desar la incidència. Torna-ho a provar.",
+  'No se pudo cargar el resumen. Inténtalo de nuevo.':"No s'ha pogut carregar el resum. Torna-ho a provar.",'No se pudo abrir la impresión.':"No s'ha pogut obrir la impressió.",
+  'Cerrar sesión':'Tancar la sessió','Correo electrónico':'Correu electrònic','Contraseña':'Contrasenya','Entrar':'Entrar','Entrando…':'Entrant…',
+  'Escribe tu correo y tu contraseña.':'Escriu el teu correu i la teva contrasenya.','Esta cuenta no tiene acceso al panel del restaurante.':"Aquest compte no té accés al panell del restaurant.",
+  'Correo o contraseña incorrectos.':'Correu o contrasenya incorrectes.','Sesión cerrada.':'Sessió tancada.','No se pudo cerrar la sesión.':"No s'ha pogut tancar la sessió.",'Has entrado en el panel del restaurante.':'Has entrat al panell del restaurant.',
+  'Turno':'Torn','Hora de llegada':"Hora d'arribada",'Comensales':'Comensals','Un comensal menos':'Un comensal menys','Un comensal más':'Un comensal més',
+  '¿Sois 10 o más? Pide presupuesto para grupos':'Sou 10 o més? Demaneu pressupost per a grups','Plato (opcional)':'Plat (opcional)','¿Cuántos platos?':'Quants plats?',
+  'Nombre':'Nom','Teléfono':'Telèfon','Teléfono:':'Telèfon:',
+  'Necesitamos tu nombre y tu teléfono para poder avisarte si hay algún cambio en tu reserva.':'Necessitem el teu nom i el teu telèfon per poder avisar-te si hi ha algun canvi en la teva reserva.',
+  'Notas (opcional)':'Notes (opcional)','Alergias, trona, celebración…':'Al·lèrgies, trona, celebració…','Confirmar reserva':'Confirmar la reserva','Listo':'Fet',
+  'Hora aproximada':'Hora aproximada','La cena solo está disponible los viernes y los sábados.':'El sopar només està disponible els divendres i els dissabtes.',
+  'Tipo de evento':"Tipus d'esdeveniment",'Cumpleaños':'Aniversari','Comida o cena de empresa':"Dinar o sopar d'empresa",'Celebración familiar':'Celebració familiar','Otro':'Altre','Evento':'Esdeveniment',
+  'Lo usaremos para llamarte y hablar del presupuesto.':'El farem servir per trucar-te i parlar del pressupost.','¿Qué necesitáis? (opcional)':'Què necessiteu? (opcional)',
+  'Tipo de menú, alergias, presupuesto orientativo por persona, decoración…':'Tipus de menú, al·lèrgies, pressupost orientatiu per persona, decoració…',
+  'Enviar solicitud':'Enviar la sol·licitud','Solicitud enviada.':'Sol·licitud enviada.',
+  'El restaurante revisará tu petición y te enviará un presupuesto. Lo verás en la pestaña Grupos, donde también podréis escribiros.':"El restaurant revisarà la teva petició i t'enviarà un pressupost. El veuràs a la pestanya Grups, on també us podreu escriure.",
+  'Almuerzo':'Esmorzar','Comida':'Dinar','Cena':'Sopar','Reservar almuerzo':'Reservar esmorzar','Reservar comida':'Reservar dinar','Reservar cena':'Reservar sopar',
+  'Confirmada':'Confirmada','Asistió':'Assistida','Cancelada':'Cancel·lada',
+  'Pendiente de presupuesto':'Pendent de pressupost','Presupuesto enviado':'Pressupost enviat','Aceptado':'Acceptat','Rechazada':'Rebutjada',
+  'Turno cerrado':'Torn tancat','Ya ha pasado':'Ja ha passat','Completo':'Complet','Comprobando plazas…':'Comprovant places…','Disponible':'Disponible',
+  'No se pudo conectar con las reservas. Comprueba tu conexión y vuelve a abrir la página.':"No s'ha pogut connectar amb les reserves. Comprova la connexió i torna a obrir la pàgina.",
+  'Conectando…':'Connectant…','Modo demostración: las reservas se guardan solo en este navegador.':'Mode demostració: les reserves només es desen en aquest navegador.',
+  'Puedes ver las plazas libres. Para reservar necesitas acceso de colaborador a esta página.':'Pots veure les places lliures. Per reservar necessites accés de col·laborador a aquesta pàgina.',
+  'Comensales sin reserva':'Comensals sense reserva','Quitar un comensal':'Treure un comensal','Añadir un comensal':'Afegir un comensal','persona':'persona','personas':'persones',
+  'Para quien llega sin reservar o para guardar sitio.':'Per a qui arriba sense reservar o per guardar lloc.',
+  'Marcar asistió':'Marcar assistència','Cancelar reserva':'Cancel·lar la reserva','Plato:':'Plat:',
+  'Todavía no tienes reservas. Pulsa «Reservar mesa» para hacer la primera.':'Encara no tens reserves. Prem «Reservar taula» per fer la primera.',
+  'Turno cerrado a nuevas reservas':'Torn tancat a noves reserves','Reabrir turno':'Reobrir el torn','Cerrar turno':'Tancar el torn',
+  'Sin reservas en este turno.':'Sense reserves en aquest torn.','Platos pedidos este día':'Plats demanats aquest dia',
+  'Tú':'Tu','Tú (restaurante)':'Tu (restaurant)','Restaurante':'Restaurant',
+  'Todavía no hay mensajes. Escribe para empezar la conversación.':'Encara no hi ha missatges. Escriu per començar la conversa.',
+  'Escribe un mensaje…':'Escriu un missatge…','Mensaje':'Missatge','Enviar':'Enviar','Presupuesto':'Pressupost',
+  'El restaurante está preparando tu presupuesto. Te avisará por teléfono o aquí mismo.':"El restaurant està preparant el teu pressupost. T'avisarà per telèfon o aquí mateix.",
+  'Revisa el presupuesto. Puedes aceptarlo o escribir para proponer cambios.':'Revisa el pressupost. Pots acceptar-lo o escriure per proposar canvis.',
+  'Has aceptado el presupuesto. El restaurante confirmará tu reserva en breve.':'Has acceptat el pressupost. El restaurant confirmarà la teva reserva aviat.',
+  'El restaurante no puede atender esta solicitud.':'El restaurant no pot atendre aquesta sol·licitud.','Solicitud cancelada.':'Sol·licitud cancel·lada.',
+  'Aceptar presupuesto':'Acceptar el pressupost','Cancelar solicitud':'Cancel·lar la sol·licitud',
+  'Aún no has pedido presupuesto para ningún grupo.':'Encara no has demanat pressupost per a cap grup.',
+  'Importe total (€)':'Import total (€)','Válido hasta':'Vàlid fins al','Detalle (menú, bebidas, extras)':'Detall (menú, begudes, extres)',
+  'Enviar nuevo presupuesto':'Enviar un nou pressupost','Enviar presupuesto':'Enviar el pressupost','Confirmar y reservar plazas':'Confirmar i reservar places',
+  'Rechazar solicitud':'Rebutjar la sol·licitud','Cancelar grupo':'Cancel·lar el grup','Aceptado: confirmar':'Acceptat: confirmar','Requiere tu respuesta':'Requereix la teva resposta',
+  'Todavía no hay solicitudes de grupos.':'Encara no hi ha sol·licituds de grups.',
+  'No hay horas disponibles para este día.':'No hi ha hores disponibles per a aquest dia.','Elige un día con turnos disponibles.':'Tria un dia amb torns disponibles.',
+  'Sin plato por ahora':'Sense plat de moment','Lo elegiré en el restaurante':'El triaré al restaurant',
+  'Elige un turno y una hora.':'Tria un torn i una hora.','Escribe el nombre de la reserva.':'Escriu el nom de la reserva.',
+  'Escribe un teléfono válido, por ejemplo 612 345 678.':'Escriu un telèfon vàlid, per exemple 612 345 678.',
+  'No tienes permiso para reservar en esta página.':'No tens permís per reservar en aquesta pàgina.',
+  'Ese plato ya no está disponible. Elige otro o reserva sin plato.':"Aquest plat ja no està disponible. Tria'n un altre o reserva sense plat.",
+  'Reservando…':'Reservant…',
+  'No queda sitio para tantos comensales en este turno. Prueba con menos comensales, con otro turno o pide presupuesto para grupos.':'No queda lloc per a tants comensals en aquest torn. Prova amb menys comensals, amb un altre torn o demana pressupost per a grups.',
+  'Este turno está cerrado. Elige otro.':"Aquest torn està tancat. Tria'n un altre.",
+  'Hay muchas reservas a la vez. Inténtalo de nuevo en unos segundos.':"Hi ha moltes reserves alhora. Torna-ho a provar d'aquí a uns segons.",
+  'No se pudo guardar la reserva. Inténtalo de nuevo.':"No s'ha pogut desar la reserva. Torna-ho a provar.",
+  'Turno cerrado.':'Torn tancat.','Turno reabierto.':'Torn reobert.','No se pudo cambiar el turno.':"No s'ha pogut canviar el torn.",
+  '¿Seguro? Pulsa otra vez':'Segur? Prem una altra vegada','Reserva cancelada.':'Reserva cancel·lada.','Marcada como asistida.':'Marcada com a assistida.',
+  'No se pudo actualizar la reserva.':"No s'ha pogut actualitzar la reserva.",'Escribe un nombre.':'Escriu un nom.',
+  'El usuario de Instagram solo puede tener letras, números, puntos y guiones bajos.':"L'usuari d'Instagram només pot tenir lletres, números, punts i guions baixos.",
+  'Escribe teléfonos válidos separados por • o por comas, por ejemplo 642 02 31 60 • 655 406 392.':'Escriu telèfons vàlids separats per • o per comes, per exemple 642 02 31 60 • 655 406 392.',
+  'Presentación guardada.':'Presentació desada.','No se pudo guardar la presentación.':"No s'ha pogut desar la presentació.",
+  'Elige un día a partir de hoy.':"Tria un dia a partir d'avui.",'La cena solo se sirve los viernes y los sábados.':'El sopar només se serveix els divendres i els dissabtes.',
+  'Escribe tu nombre.':'Escriu el teu nom.','No tienes permiso para enviar solicitudes en esta página.':'No tens permís per enviar sol·licituds en aquesta pàgina.',
+  'Enviando…':'Enviant…','No se pudo enviar la solicitud. Inténtalo de nuevo.':"No s'ha pogut enviar la sol·licitud. Torna-ho a provar.",
+  'No hay sitio para más comensales en este turno.':'No hi ha lloc per a més comensals en aquest torn.',
+  'Hay muchas operaciones a la vez. Inténtalo otra vez.':'Hi ha moltes operacions alhora. Torna-ho a provar.',
+  'El turno ya está completo.':'El torn ja està complet.','Solo queda 1 plaza en este turno.':'Només queda 1 plaça en aquest torn.',
+  'Presupuesto aceptado.':'Pressupost acceptat.','Grupo confirmado y plazas reservadas.':'Grup confirmat i places reservades.',
+  'Solicitud rechazada.':'Sol·licitud rebutjada.','Grupo cancelado.':'Grup cancel·lat.','No se pudo completar la acción.':"No s'ha pogut completar l'acció.",
+  'No se pudo enviar el mensaje.':"No s'ha pogut enviar el missatge.",'Escribe un importe total mayor que cero.':'Escriu un import total més gran que zero.',
+  'Presupuesto enviado al cliente.':'Pressupost enviat al client.','No se pudo enviar el presupuesto.':"No s'ha pogut enviar el pressupost.",
+  'Publicado':'Publicat','Oculto':'Ocult','Ocultar':'Amagar','Publicar':'Publicar','Editar':'Editar','Eliminar':'Eliminar',
+  'Todavía no has añadido platos. Usa el formulario de arriba para publicar una recomendación del chef Cristian o un plato de temporada.':'Encara no has afegit plats. Fes servir el formulari de dalt per publicar una recomanació del xef Cristian o un plat de temporada.',
+  'No tienes permiso para subir fotos en esta página.':'No tens permís per pujar fotos en aquesta pàgina.',
+  'No se pudo leer esa imagen. Prueba con una foto JPG o PNG.':"No s'ha pogut llegir aquesta imatge. Prova amb una foto JPG o PNG.",
+  'Escribe el nombre del plato.':'Escriu el nom del plat.','Guardando…':'Desant…',
+  'No se pudo subir la foto. Prueba con otra imagen o guarda el plato sin foto.':"No s'ha pogut pujar la foto. Prova amb una altra imatge o desa el plat sense foto.",
+  'Plato publicado.':'Plat publicat.','Plato guardado como oculto.':'Plat desat com a ocult.','No se pudo guardar el plato. Inténtalo de nuevo.':"No s'ha pogut desar el plat. Torna-ho a provar.",
+  'Editar plato':'Editar el plat','Guardar cambios':'Desar els canvis','Plato oculto a los clientes.':'Plat amagat als clients.','Plato eliminado.':'Plat eliminat.',
+  'Reservar con este plato':'Reservar amb aquest plat',
+  'No tienes permiso para subir imágenes.':'No tens permís per pujar imatges.','Logotipo guardado.':'Logotip desat.',
+  'No se pudo subir el logotipo. Prueba con otra imagen.':"No s'ha pogut pujar el logotip. Prova amb una altra imatge.",
+  'Logotipo quitado.':'Logotip tret.','No se pudo quitar el logotipo.':"No s'ha pogut treure el logotip.",
+  'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver los platos del día y todas las novedades.':"T'esperem a Lo Crisol, a Guissona, per esmorzar, dinar o sopar. Reserva la teva taula en un moment i segueix-nos a Instagram per veure els plats del dia i totes les novetats."
+}));
+const CA_REV=new Map([...CA].map(([a,b])=>[b,a]));
+const EV_CA={'Cumpleaños':'Aniversari','Comida o cena de empresa':"Dinar o sopar d'empresa",'Celebración familiar':'Celebració familiar','Otro':'Altre','Evento':'Esdeveniment'};
+const TN_CA={Almuerzo:'Esmorzar',Comida:'Dinar',Cena:'Sopar'};
+// Frases con números o datos: primero las concretas, al final palabras sueltas.
+const CA_RULES=[
+  [/^Comensales sin reserva: /,'Comensals sense reserva: '],
+  [/^Solo quedan (\d+) plazas en este turno\./,'Només queden $1 places en aquest torn.'],
+  [/^Ahora son /,'Ara són '],
+  [/^No hay sitio: esta reserva puede tener como máximo /,'No hi ha lloc: aquesta reserva pot tenir com a màxim '],
+  [/^No caben: solo quedan (\d+) plazas en ese turno\./,'No hi caben: només queden $1 places en aquest torn.'],
+  [/^No se pudo guardar el cambio/,"No s'ha pogut desar el canvi"],
+  [/^El grupo debe ser de (\d+) a (\d+) comensales\./,'El grup ha de ser de $1 a $2 comensals.'],
+  [/^Máximo (\d+) por reserva\./,'Màxim $1 per reserva.'],
+  [/ Quedan (\d+) plazas\./,' Queden $1 places.'],
+  [/ No hay sitio para más comensales en este turno: elige otro turno o pide presupuesto para grupos\./,' No hi ha lloc per a més comensals en aquest torn: tria un altre torn o demana pressupost per a grups.'],
+  [/^Reserva confirmada: tienes (\d+) plazas reservadas\./,'Reserva confirmada: tens $1 places reservades.'],
+  [/^Plazas ocupadas ese turno: (\d+) de (\d+)$/,'Places ocupades aquest torn: $1 de $2'],
+  [/ Plato: /,' Plat: '],
+  [/ Guarda este código por si necesitas modificar la reserva\./,' Guarda aquest codi per si necessites modificar la reserva.'],
+  [/^Recomendación del chef Cristian/,'Recomanació del xef Cristian'],[/^Plato de temporada/,'Plat de temporada'],
+  [/ · mientras esté publicado$/,' · mentre estigui publicat'],[/ · todos los días$/,' · tots els dies'],[/ · solo /,' · només '],
+  [/^Llamar al /,'Trucar al '],
+  [/· (Cumpleaños|Comida o cena de empresa|Celebración familiar|Otro|Evento)$/,(m,e)=>'· '+EV_CA[e]],
+  [/(^|· )(Almuerzo|Comida|Cena)(?= ·|$| \()/g,(m,a,t)=>a+TN_CA[t]],
+  [/ · Código /g,' · Codi '],
+  [/\bpor persona\b/g,'per persona'],[/\bválido hasta\b/g,'vàlid fins al'],
+  [/\bcomensales\b/g,'comensals'],[/\bpersonas\b/g,'persones'],[/\breservas\b/g,'reserves'],[/\bplazas\b/g,'places']
+];
+const partes=s=>/^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+function trCa(s,exacto){
+  const m=partes(s),c=m[2];if(!c)return s;
+  if(CA.has(c))return m[1]+CA.get(c)+m[3];
+  if(exacto||/^Nota:/.test(c))return s;
+  let o=c;for(const [a,b] of CA_RULES)o=o.replace(a,b);
+  return m[1]+o+m[3];
+}
+function deCa(s){const m=partes(s);return CA_REV.has(m[2])?m[1]+CA_REV.get(m[2])+m[3]:s}
+const I18N_ATTRS=['placeholder','aria-label','title','alt'];
+// Textos que escribe el restaurante o los clientes: no se tocan.
+const sinTraducir=el=>!el||el.closest('script,style,.lang')||el.matches('.bub,.p-det,#nombre,#c-nom,#c-lugar,#ok-cod,#c-ig-t,#sesion,[data-i18n-skip]');
+function trText(n){
+  const el=n.parentElement;if(sinTraducir(el))return;
+  const v=n.nodeValue;if(n.__out!==undefined&&v===n.__out)return;
+  n.__es=v;const o=trCa(v,!!el.closest('[data-i18n-exact]'));n.__out=o;if(o!==v)n.nodeValue=o;
+}
+function trAttrs(el){
+  if(sinTraducir(el))return;
+  for(const a of I18N_ATTRS){
+    if(!el.hasAttribute(a))continue;
+    const v=el.getAttribute(a);el.__outA=el.__outA||{};el.__esA=el.__esA||{};
+    if(el.__outA[a]===v)continue;
+    el.__esA[a]=v;const o=trCa(v);el.__outA[a]=o;if(o!==v)el.setAttribute(a,o);
+  }
+}
+function recorrer(root,fT,fA){
+  if(root.nodeType===3)return fT(root);
+  if(root.nodeType!==1)return;
+  fA(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  let n;while((n=w.nextNode()))n.nodeType===3?fT(n):fA(n);
+}
+function aCastellano(){
+  recorrer(document.body,n=>{
+    let v=n.nodeValue;if(n.__out!==undefined&&v===n.__out)v=n.__es;
+    delete n.__out;v=deCa(v);if(v!==n.nodeValue)n.nodeValue=v;
+  },el=>{
+    if(!el.__outA)return;
+    for(const a in el.__outA){if(el.getAttribute(a)===el.__outA[a])el.setAttribute(a,el.__esA[a])}
+    el.__outA=null;
+  });
+}
+new MutationObserver(ms=>{
+  if(LANG!=='ca')return;
+  for(const m of ms){
+    if(m.type==='childList')m.addedNodes.forEach(n=>recorrer(n,trText,trAttrs));
+    else if(m.type==='characterData')trText(m.target);
+    else trAttrs(m.target);
+  }
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+function setLang(l){
+  LANG=l==='ca'?'ca':'es';
+  try{localStorage.setItem('locrisol-lang',LANG)}catch{}
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  if(LANG==='ca')recorrer(document.body,trText,trAttrs);else aCastellano();
+  render();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+
+/* ---------- Estado ---------- */
+const PRES0={logo:'/_blob/dda472410d95c4127e38be82bc431e3c',logoId:'',tel:'642 02 31 60 • 655 406 392',lugar:'Guissona · Lleida',ig:'locrisol.restaurant',texto:'Te esperamos en Lo Crisol, en Guissona, para almorzar, comer o cenar. Reserva tu mesa en un momento y síguenos en Instagram para ver los platos del día y todas las novedades.'};
+const S={mode:'init',ready:false,error:false,uid:null,admin:false,canWrite:true,ocup:{},res:{},bloq:{},grp:{},resp:{},platos:{},nombre:'Lo Crisol Restaurant',pres:{...PRES0}};
+const okIg=s=>/^[A-Za-z0-9._]{1,30}$/.test(s||'');
+const telsDe=s=>String(s||'').split(/[•·,;\/|]+/).map(x=>x.trim()).filter(Boolean);
+const okTel=t=>/^[0-9 +()\-]{6,20}$/.test(t);
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+let B=null; // backend (nube o local)
+
+function usedOf(f,t){let u=0;for(const k in S.ocup){const it=S.ocup[k];for(const r in it){const x=it[r];if(x.f===f&&x.t===t&&x.e!=='cancelada')u+=x.n}}return u}
+function horasLibres(f,t){
+  const h=hoy();
+  if(f>h)return t.horas;
+  if(f===h)return t.horas.filter(x=>minutos(x)>ahoraMin());
+  return [];
+}
+function estadoTurno(f,t){
+  if(!S.ready)return 'carga';
+  if(!okFecha(f))return 'pasado';
+  if(!abreEn(t,f))return 'nodia';
+  if(S.bloq[f+'_'+t.id])return 'cerrado';
+  if(!horasLibres(f,t).length)return 'pasado';
+  if(CAP-usedOf(f,t.id)<=0)return 'completo';
+  return 'abierto';
+}
+function textoEstado(st,left){
+  return st==='cerrado'?'Turno cerrado':st==='pasado'?'Ya ha pasado':st==='completo'?'Completo':st==='carga'?'Comprobando plazas…':'Disponible';
+}
+function todasRes(){const o=[];for(const u in S.res)for(const r in S.res[u])o.push({...S.res[u][r],rid:r,uid:u});return o}
+const puedeReservar=()=>S.canWrite;
+function estadoGrupo(g,r){
+  r=r||{};
+  if(g.cancelada||r.estado==='cancelada')return 'cancelada';
+  if(r.estado==='rechazada')return 'rechazada';
+  if(r.estado==='confirmada')return 'confirmada';
+  if(r.presupuesto&&g.acepta===r.v)return 'aceptada';
+  if(r.presupuesto)return 'presupuestada';
+  return 'solicitada';
+}
+function gruposTodos(){
+  const o=[];
+  for(const u in S.grp)for(const id in S.grp[u]){const g=S.grp[u][id],r=(S.resp[u]&&S.resp[u][id])||{};o.push({gid:id,uid:u,g,r,e:estadoGrupo(g,r)})}
+  return o;
+}
+function msgsDe(g,r){
+  const l=[];
+  for(const k in (g.msgs||{}))l.push({...g.msgs[k],de:'c',k});
+  for(const k in ((r&&r.msgs)||{}))l.push({...r.msgs[k],de:'a',k});
+  return l.sort((a,b)=>a.ts-b.ts);
+}
+function pendienteAdmin(x){
+  if(['cancelada','rechazada','confirmada'].includes(x.e))return false;
+  if(x.e==='solicitada'||x.e==='aceptada')return true;
+  const m=msgsDe(x.g,x.r),u=m[m.length-1];
+  return !!u&&u.de==='c';
+}
+
+/* ---------- Backend local (demostración) ---------- */
+function backendLocal(){
+  const KEY='reservas-demo-v1';
+  let L={res:{local:{}},grp:{local:{}},resp:{local:{}},platos:{},ajustes:{},bloq:{},nombre:'Lo Crisol Restaurant',pres:{...PRES0}};
+  try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.res)L={...L,...j}}catch{}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch{}};
+  const sync=()=>{
+    S.res=L.res;S.grp=L.grp;S.resp=L.resp;S.platos=L.platos||{};S.bloq=L.bloq;S.nombre=(L.nombre&&L.nombre!=='Mi restaurante')?L.nombre:S.nombre;S.pres={...PRES0,...(L.pres||{})};
+    const o={};
+    for(const u in L.res){o[u]={};for(const r in L.res[u]){const x=L.res[u][r];o[u][r]={f:x.f,t:x.t,n:x.n,e:x.e}}}
+    for(const u in L.grp)for(const id in L.grp[u]){
+      const g=L.grp[u][id];
+      if(estadoGrupo(g,(L.resp[u]||{})[id])==='confirmada'){(o[u]=o[u]||{})[id]={f:g.f,t:g.t,n:g.n,e:'confirmada'}}
+    }
+    for(const k in (L.ajustes||{})){const [f,t]=k.split('_');(o.ajuste=o.ajuste||{})[ajId(f,t)]={f,t,n:L.ajustes[k],e:'confirmada'}}
+    S.ocup=o;
+  };
+  const resp=(u,id)=>{L.resp[u]=L.resp[u]||{};L.resp[u][id]=L.resp[u][id]||{};return L.resp[u][id]};
+  const fin=()=>{save();sync();render()};
+  const mid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  return {
+    start(){S.mode='local';S.uid='local';S.admin=true;S.canWrite=true;S.ready=true;sync();render()},
+    async create(rec){
+      const key=rec.f+'_'+rec.t;
+      if(L.bloq[key])throw {code:'closed'};
+      const used=usedOf(rec.f,rec.t);
+      if(used+rec.n>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+      L.res.local[rec.id]={...rec,e:'confirmada',creada:Date.now()};
+      fin();
+    },
+    async setEstado(rid,uid,e){L.res[uid][rid].e=e;fin()},
+    async setCerrado(f,t,v){const k=f+'_'+t;if(v)L.bloq[k]=1;else delete L.bloq[k];fin()},
+    async setNombre(n){L.nombre=n;fin()},
+    async setLocal(n,pres){L.nombre=n;L.pres={...(L.pres||{}),...pres};fin()},
+    async setLogo(url,id){L.pres={...(L.pres||{}),logo:url,logoId:id};fin()},
+    async guardarPlato(p){L.platos=L.platos||{};const o=L.platos[p.id]||{ts:Date.now()};L.platos[p.id]={...o,...p};fin()},
+    async borrarPlato(id){delete L.platos[id];fin()},
+    async incidenciasMes(m){return (L.inc||[]).filter(i=>i.f.slice(0,7)===m)},
+    async addIncidencia({f,t,texto}){(L.inc=L.inc||[]).push({id:mid(),f,t:t||'',texto});save()},
+    async borrarIncidencia(id){L.inc=(L.inc||[]).filter(i=>i.id!==id);save()},
+    async crearGrupo(rec){L.grp.local[rec.id]={...rec,ts:Date.now()};fin()},
+    async mensaje(id,uid,de,txt){const o=de==='c'?L.grp[uid][id]:resp(uid,id);(o.msgs=o.msgs||{})[mid()]={txt,ts:Date.now()};fin()},
+    async presupuesto(id,uid,p){const r=resp(uid,id);r.v=(r.v||0)+1;r.presupuesto=p;r.estado='presupuestado';r.ts=Date.now();fin()},
+    async aceptar(id,uid,v){L.grp[uid][id].acepta=v;fin()},
+    async cancelarGrupo(id,uid){L.grp[uid][id].cancelada=true;fin()},
+    async adminEstado(id,uid,e){resp(uid,id).estado=e;fin()},
+    async setAjuste(f,t,n){
+      const k=f+'_'+t;L.ajustes=L.ajustes||{};const cur=L.ajustes[k]||0;
+      if(n>cur){const used=usedOf(f,t);if(used+(n-cur)>CAP)throw {code:'full',left:Math.max(0,CAP-used)}}
+      L.ajustes[k]=n;fin();
+    },
+    async setComensales(kind,id,uid,n){
+      const o=kind==='g'?L.grp[uid][id]:L.res[uid][id];
+      if(n>o.n){const used=usedOf(o.f,o.t)-o.n;if(used+n>CAP)throw {code:'full',left:Math.max(0,CAP-used)}}
+      o.n=n;fin();
+    },
+    async confirmarGrupo(id,uid){
+      const g=L.grp[uid][id],used=usedOf(g.f,g.t);
+      if(L.bloq[g.f+'_'+g.t]&&false)throw {code:'closed'};
+      if(used+g.n>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+      resp(uid,id).estado='confirmada';fin();
+    }
+  };
+}
+
+/* ---------- Backend en la nube (db compartida) ---------- */
+function backendNube(db,user){
+  const mergeItem=async(path,id,val)=>{
+    const r=db.doc(path);const s=await r.get();
+    if(s.exists)await r.update({items:{[id]:val}});else await r.set({items:{[id]:val}});
+  };
+  const mid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  // Un solo cliente a la vez comprueba y reserva en el mismo turno y día.
+  const conCupo=async(key,fn)=>{
+    const lease=db.doc('cupos/'+key);
+    let ok=false;
+    for(let i=0;i<10&&!ok;i++){
+      const r=await lease.acquire({holder:S.uid,ttlMs:3000});
+      ok=r.acquired;
+      if(!ok)await sleep(500+Math.random()*400);
+    }
+    if(!ok)throw {code:'busy'};
+    return fn();
+  };
+  const usoFresco=async(f,t,excluir)=>{
+    const all=await db.collection('ocupacion').get();
+    let used=0;
+    all.docs.forEach(d=>{const it=d.data().items||{};for(const k in it){const x=it[k];if(k!==excluir&&x.f===f&&x.t===t&&x.e!=='cancelada')used+=x.n}});
+    return used;
+  };
+  const liberar=async(uid,id)=>{if(S.ocup[uid]&&S.ocup[uid][id])await mergeItem('ocupacion/'+uid,id,{e:'cancelada'})};
+  return {
+    async start(){
+      S.mode='cloud';S.uid=await user.id();
+      S.admin=await user.canEdit();
+      S.canWrite=(await user.can('data.write'))!==false && !!S.uid;
+      const err=()=>{S.error=true;render()};
+      const mapa=s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data().items||{}});return o};
+      db.collection('ocupacion').onSnapshot(s=>{S.ocup=mapa(s);S.ready=true;S.error=false;render()},err);
+      db.collection('reservas').onSnapshot(s=>{S.res=mapa(s);render()},err);
+      db.collection('grupos').onSnapshot(s=>{S.grp=mapa(s);render()},err);
+      db.collection('respuestas').onSnapshot(s=>{S.resp=mapa(s);render()},err);
+      db.collection('platos').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});S.platos=o;render()},err);
+      db.collection('bloqueos').onSnapshot(s=>{const o={};s.docs.forEach(d=>{if(d.data().cerrado)o[d.id]=1});S.bloq=o;render()},err);
+      db.doc('ajustes/local').onSnapshot(s=>{
+        if(s.exists){const d=s.data();if(d.nombre&&d.nombre!=='Mi restaurante')S.nombre=d.nombre;
+          S.pres={lugar:d.presLugar??PRES0.lugar,ig:d.presIg??PRES0.ig,texto:d.presTexto??PRES0.texto,tel:d.presTel||PRES0.tel,logo:d.presLogo||'',logoId:d.presLogoId||''}}
+        render();
+      },err);
+      render();
+    },
+    async create(rec){
+      const key=rec.f+'_'+rec.t;
+      return conCupo(key,async()=>{
+        const cerrado=await db.doc('bloqueos/'+key).get();
+        if(cerrado.exists&&cerrado.data().cerrado)throw {code:'closed'};
+        const used=await usoFresco(rec.f,rec.t);
+        if(used+rec.n>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+        await mergeItem('ocupacion/'+S.uid,rec.id,{f:rec.f,t:rec.t,n:rec.n,e:'confirmada'});
+        try{
+          await mergeItem('reservas/'+S.uid,rec.id,{...rec,e:'confirmada',creada:Date.now()});
+        }catch(e){
+          try{await db.doc('ocupacion/'+S.uid).update({items:{[rec.id]:{e:'cancelada'}}})}catch{}
+          throw e;
+        }
+      });
+    },
+    async setEstado(rid,uid,e){
+      await db.doc('reservas/'+uid).update({items:{[rid]:{e}}});
+      await db.doc('ocupacion/'+uid).update({items:{[rid]:{e}}});
+    },
+    async setCerrado(f,t,v){await db.doc('bloqueos/'+f+'_'+t).set({cerrado:!!v})},
+    async setNombre(n){const r=db.doc('ajustes/local');const x=await r.get();if(x.exists)await r.update({nombre:n});else await r.set({nombre:n})},
+    async setLocal(n,p){
+      const d={nombre:n,presLugar:p.lugar,presIg:p.ig,presTexto:p.texto,presTel:p.tel||''};
+      const r=db.doc('ajustes/local');const x=await r.get();
+      if(x.exists)await r.update(d);else await r.set(d);
+    },
+    async setLogo(url,id){
+      const d={presLogo:url,presLogoId:id};
+      const r=db.doc('ajustes/local');const x=await r.get();
+      if(x.exists)await r.update(d);else await r.set(d);
+    },
+    async guardarPlato(p){
+      const {id,...d}=p;const r=db.doc('platos/'+id);const x=await r.get();
+      if(x.exists)await r.update(d);else await r.set({...d,ts:Date.now()});
+    },
+    async borrarPlato(id){await db.doc('platos/'+id).delete()},
+    async crearGrupo(rec){await mergeItem('grupos/'+S.uid,rec.id,{...rec,ts:Date.now()})},
+    async mensaje(id,uid,de,txt){
+      const val={msgs:{[mid()]:{txt,ts:Date.now()}}};
+      await mergeItem((de==='c'?'grupos/':'respuestas/')+uid,id,val);
+    },
+    async presupuesto(id,uid,p){
+      const v=(((S.resp[uid]||{})[id]||{}).v||0)+1;
+      await mergeItem('respuestas/'+uid,id,{v,presupuesto:p,estado:'presupuestado',ts:Date.now()});
+    },
+    async aceptar(id,uid,v){await mergeItem('grupos/'+uid,id,{acepta:v})},
+    async cancelarGrupo(id,uid){await mergeItem('grupos/'+uid,id,{cancelada:true});await liberar(uid,id)},
+    async adminEstado(id,uid,e){await mergeItem('respuestas/'+uid,id,{estado:e});if(e==='cancelada')await liberar(uid,id)},
+    async setAjuste(f,t,n){
+      const id=ajId(f,t),cur=(((S.ocup[S.uid]||{})[id])||{}).n||0;
+      const aplicar=()=>mergeItem('ocupacion/'+S.uid,id,{f,t,n,e:'confirmada',aj:1});
+      if(n>cur){
+        return conCupo(f+'_'+t,async()=>{
+          const used=await usoFresco(f,t,null);
+          if(used+(n-cur)>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+          await aplicar();
+        });
+      }
+      await aplicar();
+    },
+    async setComensales(kind,id,uid,n){
+      const it=(kind==='g'?S.grp:S.res)[uid][id];
+      const aplicar=async()=>{await mergeItem((kind==='g'?'grupos/':'reservas/')+uid,id,{n});await mergeItem('ocupacion/'+uid,id,{n})};
+      if(n>it.n){
+        return conCupo(it.f+'_'+it.t,async()=>{
+          const used=await usoFresco(it.f,it.t,id);
+          if(used+n>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+          await aplicar();
+        });
+      }
+      await aplicar();
+    },
+    async confirmarGrupo(id,uid){
+      const g=S.grp[uid][id];
+      return conCupo(g.f+'_'+g.t,async()=>{
+        const used=await usoFresco(g.f,g.t,id);
+        if(used+g.n>CAP)throw {code:'full',left:Math.max(0,CAP-used)};
+        await mergeItem('ocupacion/'+uid,id,{f:g.f,t:g.t,n:g.n,e:'confirmada'});
+        await mergeItem('respuestas/'+uid,id,{estado:'confirmada'});
+      });
+    }
+  };
+}
+
+/* ---------- Backend Supabase ----------
+   Clientes: usan funciones del servidor (crear_reserva, mis_reservas…) y solo ven lo suyo,
+   identificado por el código de reserva o el id del grupo que guarda su navegador.
+   Restaurante: inicia sesión y, si su correo está en la tabla admins, gestiona todo. */
+const SUPABASE_URL='https://dzozsynbzlotsalugxmh.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6b3pzeW5iemxvdHNhbHVneG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNDc3NjIsImV4cCI6MjExMTYyMzc2Mn0.Sahky-YkBekOajwOrDRBm3WxRnl21wa51IhnjQQ7YAU'; // clave pública (anon): segura en el navegador, la protegen las reglas RLS
+function backendSupa(sb){
+  const MK='locrisol-mios';
+  let mios={res:[],grp:[]};
+  try{const j=JSON.parse(localStorage.getItem(MK));if(j&&Array.isArray(j.res)&&Array.isArray(j.grp))mios=j}catch{}
+  const guardarMios=()=>{try{localStorage.setItem(MK,JSON.stringify(mios))}catch{}};
+  const ok=r=>{if(r.error)throw r.error;return r.data};
+  const hm=h=>String(h||'').slice(0,5);
+  const ts=d=>d?Date.parse(d):0;
+  const esUuid=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s||'');
+  const fallo=e=>{const m=String((e&&e.message)||'');if(/\bfull\b/.test(m))return {code:'full',left:+(e.details||0)};if(/\bclosed\b/.test(m))return {code:'closed'};return e};
+
+  const resDe=x=>({id:x.codigo,f:x.fecha,t:x.turno,h:hm(x.hora),n:x.comensales,nombre:x.nombre,tel:x.telefono,notas:x.notas||'',
+    ...(x.plato_id?{plato:{id:x.plato_id,nombre:x.plato_nombre||((S.platos[x.plato_id]||{}).nombre)||'Plato',cant:x.platos_cantidad||1}}:{}),
+    e:x.estado,creada:ts(x.creado_en)});
+  const grpDe=x=>{
+    const msgs={c:{},a:{}};
+    for(const m of (x.mensajes||x.mensajes_grupo||[]))msgs[m.autor==='cliente'?'c':'a']['m'+m.id]={txt:m.texto,ts:ts(m.creado_en)};
+    const g={id:x.id,f:x.fecha,t:x.turno,h:hm(x.hora),n:x.comensales,nombre:x.nombre,tel:x.telefono,tipo:x.tipo_evento,notas:x.notas||'',ts:ts(x.creado_en),msgs:msgs.c,acepta:x.acepta??undefined};
+    const r={v:x.version,msgs:msgs.a};
+    if(x.importe!=null)r.presupuesto={importe:+x.importe,detalle:x.detalle||'',validez:x.valido_hasta||''};
+    if(['rechazada','cancelada','confirmada'].includes(x.estado))r.estado=x.estado;
+    else if(r.presupuesto)r.estado='presupuestado';
+    return {g,r};
+  };
+
+  async function cargar(){
+    const [oc,pl,aj,mr,mg]=await Promise.all([
+      sb.rpc('ocupacion',{p_desde:addDias(hoy(),-90)}),
+      sb.from('platos').select('*'),
+      sb.from('ajustes').select('*').eq('id',1).maybeSingle(),
+      mios.res.length?sb.rpc('mis_reservas',{p_codigos:mios.res}):Promise.resolve({data:[]}),
+      mios.grp.length?sb.rpc('mis_grupos',{p_ids:mios.grp}):Promise.resolve({data:[]})
+    ]);
+    const o={agg:{},aj:{}},bloq={};
+    for(const x of ok(oc)){
+      o.agg[x.fecha+'_'+x.turno]={f:x.fecha,t:x.turno,n:x.reservadas+x.grupos,e:'confirmada'};
+      if(x.sin_reserva)o.aj[ajId(x.fecha,x.turno)]={f:x.fecha,t:x.turno,n:x.sin_reserva,e:'confirmada'};
+      if(x.cerrado)bloq[x.fecha+'_'+x.turno]=1;
+    }
+    const platos={};
+    for(const p of ok(pl))platos[p.id]={nombre:p.nombre,tipo:p.tipo==='temporada'?'temporada':'dia',desc:p.descripcion||'',fecha:p.fecha||'',publicado:p.publicado,foto:p.foto_url||'',fotoId:(p.foto_url||'').split('/fotos/')[1]||'',ts:ts(p.creado_en)};
+    const a=ok(aj);
+    const res={yo:{},todas:{}},grp={yo:{},todas:{}},resp={yo:{},todas:{}};
+    for(const x of ok(mr))res.yo[x.codigo]=resDe(x);
+    for(const x of ok(mg)){const {g,r}=grpDe(x);grp.yo[x.id]=g;resp.yo[x.id]=r}
+    if(S.admin){
+      const [ar,ag]=await Promise.all([
+        sb.from('reservas').select('*,platos(nombre)').gte('fecha',addDias(hoy(),-90)),
+        sb.from('grupos').select('*,mensajes_grupo(id,autor,texto,creado_en)').gte('fecha',addDias(hoy(),-90))
+      ]);
+      for(const x of ok(ar))if(!res.yo[x.codigo])res.todas[x.codigo]=resDe({...x,plato_nombre:x.platos&&x.platos.nombre});
+      for(const x of ok(ag)){if(grp.yo[x.id])continue;(x.mensajes_grupo||[]).sort((p,q)=>p.id-q.id);const {g,r}=grpDe(x);grp.todas[x.id]=g;resp.todas[x.id]=r}
+    }
+    S.ocup=o;S.bloq=bloq;S.platos=platos;S.res=res;S.grp=grp;S.resp=resp;
+    if(a){S.nombre=a.nombre||S.nombre;S.pres={lugar:a.lugar||'',ig:a.instagram||'',texto:a.texto||PRES0.texto,tel:a.telefonos||'',logo:a.logo_url||'',logoId:(a.logo_url||'').split('/fotos/')[1]||''}}
+    S.ready=true;S.error=false;
+  }
+  const recargar=async()=>{try{await cargar()}catch{S.error=true}render()};
+  const fresco=async(f,t,excluir)=>{
+    const x=ok(await sb.rpc('ocupacion',{p_desde:f})).find(r=>r.fecha===f&&r.turno===t);
+    return x?x.reservadas+x.grupos+x.sin_reserva-(excluir||0):0;
+  };
+  const sinCupo=(used,n)=>{if(used+n>CAP)throw {code:'full',left:Math.max(0,CAP-used)}};
+  async function comprobarAdmin(){
+    const {data:{session}}=await sb.auth.getSession();
+    S.sesion=session?session.user.email:'';
+    S.admin=session?!!ok(await sb.rpc('es_admin')):false;
+    S.assets=S.admin?{
+      async upload(blob){
+        const ext=blob.type==='image/png'?'png':'jpg',path=`${Date.now()}-${codigo()}.${ext}`;
+        ok(await sb.storage.from('fotos').upload(path,blob,{contentType:blob.type,upsert:false}));
+        return {url:sb.storage.from('fotos').getPublicUrl(path).data.publicUrl,id:path};
+      },
+      async delete(id){if(id)ok(await sb.storage.from('fotos').remove([id]))}
+    }:null;
+  }
+  const ajustes=d=>sb.from('ajustes').update(d).eq('id',1);
+  return {
+    async start(){
+      S.mode='supa';S.uid='yo';S.canWrite=true;PRES0.logo='';S.pres.logo='';
+      try{await comprobarAdmin()}catch{S.admin=false}
+      await recargar();
+      sb.auth.onAuthStateChange(()=>{setTimeout(async()=>{try{await comprobarAdmin()}catch{S.admin=false}await recargar()},0)});
+      setInterval(()=>{if(!document.hidden)recargar()},20000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)recargar()});
+    },
+    async entrar(email,pass){
+      const r=await sb.auth.signInWithPassword({email,password:pass});
+      if(r.error)throw {code:'login'};
+      await comprobarAdmin();
+      if(!S.admin){await sb.auth.signOut();S.sesion='';throw {code:'noadmin'}}
+      await recargar();
+    },
+    async salir(){await sb.auth.signOut();S.admin=false;S.assets=null;S.sesion='';await recargar()},
+    async create(rec){
+      const r=await sb.rpc('crear_reserva',{p_codigo:rec.id,p_fecha:rec.f,p_turno:rec.t,p_hora:rec.h,p_comensales:rec.n,p_nombre:rec.nombre,p_telefono:rec.tel,
+        p_notas:rec.notas||null,p_plato_id:rec.plato&&esUuid(rec.plato.id)?rec.plato.id:null,p_platos_cantidad:rec.plato?rec.plato.cant:null});
+      if(r.error)throw fallo(r.error);
+      mios.res=[rec.id,...mios.res.filter(c=>c!==rec.id)].slice(0,50);guardarMios();
+      await recargar();
+    },
+    async setEstado(rid,uid,e){
+      if(S.admin)ok(await sb.from('reservas').update({estado:e}).eq('codigo',rid));
+      else ok(await sb.rpc('cancelar_reserva',{p_codigo:rid}));
+      await recargar();
+    },
+    async setCerrado(f,t,v){ok(await sb.from('turnos_dia').upsert({fecha:f,turno:t,cerrado:!!v},{onConflict:'fecha,turno'}));await recargar()},
+    async setNombre(n){ok(await ajustes({nombre:n}));await recargar()},
+    async setLocal(n,p){ok(await ajustes({nombre:n,lugar:p.lugar||null,instagram:p.ig||null,texto:p.texto||null,telefonos:p.tel||null}));await recargar()},
+    async setLogo(url){ok(await ajustes({logo_url:url||null}));await recargar()},
+    async guardarPlato(p){
+      const d={};
+      if('nombre' in p)d.nombre=p.nombre;
+      if('tipo' in p)d.tipo=p.tipo==='temporada'?'temporada':'chef';
+      if('desc' in p)d.descripcion=p.desc||null;
+      if('fecha' in p)d.fecha=p.fecha||null;
+      if('publicado' in p)d.publicado=!!p.publicado;
+      if('foto' in p)d.foto_url=p.foto||null;
+      if(esUuid(p.id)&&S.platos[p.id])ok(await sb.from('platos').update(d).eq('id',p.id));
+      else ok(await sb.from('platos').insert(d));
+      await recargar();
+    },
+    async borrarPlato(id){
+      const foto=(S.platos[id]||{}).fotoId;
+      ok(await sb.from('platos').delete().eq('id',id));
+      if(foto&&S.assets){try{await S.assets.delete(foto)}catch{}}
+      await recargar();
+    },
+    async crearGrupo(rec){
+      const id=ok(await sb.rpc('crear_grupo',{p_fecha:rec.f,p_turno:rec.t,p_hora:rec.h||null,p_comensales:rec.n,p_tipo:rec.tipo,p_nombre:rec.nombre,p_telefono:rec.tel,p_notas:rec.notas||null}));
+      mios.grp=[id,...mios.grp].slice(0,50);guardarMios();
+      await recargar();
+    },
+    async mensaje(id,uid,de,txt){
+      if(de==='c')ok(await sb.rpc('grupo_mensaje_cliente',{p_id:id,p_texto:txt}));
+      else ok(await sb.from('mensajes_grupo').insert({grupo_id:id,autor:'restaurante',texto:txt}));
+      await recargar();
+    },
+    async presupuesto(id,uid,p){
+      const v=(((S.resp[uid]||{})[id]||{}).v||0)+1;
+      ok(await sb.from('grupos').update({importe:p.importe,detalle:p.detalle||null,valido_hasta:p.validez||null,version:v,estado:'presupuestada',acepta:null}).eq('id',id));
+      await recargar();
+    },
+    async aceptar(id,uid,v){ok(await sb.rpc('grupo_aceptar',{p_id:id,p_version:v}));await recargar()},
+    async cancelarGrupo(id){ok(await sb.rpc('grupo_cancelar_cliente',{p_id:id}));await recargar()},
+    async adminEstado(id,uid,e){ok(await sb.from('grupos').update({estado:e}).eq('id',id));await recargar()},
+    async setAjuste(f,t,n){
+      const cur=ajusteDe(f,t);
+      if(n>cur)sinCupo(await fresco(f,t),n-cur);
+      ok(await sb.from('turnos_dia').upsert({fecha:f,turno:t,sin_reserva:n},{onConflict:'fecha,turno'}));
+      await recargar();
+    },
+    async setComensales(kind,id,uid,n){
+      const it=(kind==='g'?S.grp:S.res)[uid][id];
+      if(n>it.n)sinCupo(await fresco(it.f,it.t,(kind==='r'||S.resp[uid][id].estado==='confirmada')?it.n:0),n);
+      if(kind==='g')ok(await sb.from('grupos').update({comensales:n}).eq('id',id));
+      else ok(await sb.from('reservas').update({comensales:n}).eq('codigo',id));
+      await recargar();
+    },
+    async resumenMes(m){
+      const a=m+'-01',z=mesMas(m,1)+'-01';
+      const [r,g,t,i]=await Promise.all([
+        sb.from('reservas').select('fecha,turno,comensales,estado,platos_cantidad,platos(nombre)').gte('fecha',a).lt('fecha',z),
+        sb.from('grupos').select('fecha,turno,comensales,estado').gte('fecha',a).lt('fecha',z),
+        sb.from('turnos_dia').select('*').gte('fecha',a).lt('fecha',z),
+        sb.from('incidencias').select('*').gte('fecha',a).lt('fecha',z)
+      ]);
+      const aj={},bloq={};
+      for(const x of ok(t)){if(x.sin_reserva)aj[x.fecha+'_'+x.turno]=x.sin_reserva;if(x.cerrado)bloq[x.fecha+'_'+x.turno]=1}
+      return {
+        res:ok(r).map(x=>({f:x.fecha,t:x.turno,n:x.comensales,e:x.estado,...(x.platos?{plato:{nombre:x.platos.nombre,cant:x.platos_cantidad||1}}:{})})),
+        grp:ok(g).map(x=>({f:x.fecha,t:x.turno,n:x.comensales,e:x.estado})),
+        aj,bloq,inc:ok(i).map(x=>({id:x.id,f:x.fecha,t:x.turno||'',texto:x.texto}))
+      };
+    },
+    async addIncidencia({f,t,texto}){ok(await sb.from('incidencias').insert({fecha:f,turno:t||null,texto}))},
+    async borrarIncidencia(id){ok(await sb.from('incidencias').delete().eq('id',+id))},
+    async confirmarGrupo(id,uid){
+      const g=S.grp[uid][id];
+      sinCupo(await fresco(g.f,g.t),g.n);
+      ok(await sb.from('grupos').update({estado:'confirmada'}).eq('id',id));
+      await recargar();
+    }
+  };
+}
+
+/* ---------- Pintado ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},3200)}
+
+function pintarAviso(){
+  const el=$('#aviso');let t='',err=false;
+  if(S.error&&!S.ready){t='No se pudo conectar con las reservas. Comprueba tu conexión y vuelve a abrir la página.';err=true}
+  else if(S.mode==='init'){t='Conectando…'}
+  else if(S.mode==='local'){t='Modo demostración: las reservas se guardan solo en este navegador.'}
+  else if(!S.canWrite){t='Puedes ver las plazas libres. Para reservar necesitas acceso de colaborador a esta página.'}
+  el.hidden=!t;el.textContent=t;el.classList.toggle('err',err);
+}
+
+function pintarTurnos(){
+  const f=$('#fecha').value;
+  $('#turnos').innerHTML=turnosDe(f).map(t=>{
+    const st=estadoTurno(f,t),used=usedOf(f,t.id),left=Math.max(0,CAP-used);
+    const seg=Math.min(20,Math.ceil(used/5));
+    const meter=Array.from({length:20},(_,i)=>`<i class="${i<seg?'on':''}"></i>`).join('');
+    const dis=st!=='abierto'||!puedeReservar();
+    return `<article class="turno" style="--sc:var(--${t.id})">
+      <div class="t-head"><h3>${t.nombre}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
+      <p class="t-left ${st}">${textoEstado(st,left)}</p>
+      <button class="btn ghost" type="button" data-reservar="${t.id}" ${dis?'disabled':''}>Reservar ${t.nombre.toLowerCase()}</button>
+    </article>`;
+  }).join('');
+}
+
+const ajId=(f,t)=>`AJ_${f}_${t}`;
+function ajusteDe(f,t){const id=ajId(f,t);let n=0;for(const u in S.ocup){const x=S.ocup[u][id];if(x)n+=x.n}return n}
+function ajHtml(f,t){
+  const n=ajusteDe(f,t),a=`data-f="${esc(f)}" data-t="${esc(t)}"`;
+  return `<div class="aj"><span class="lbl">Comensales sin reserva</span><div class="aj-row"><button class="btn sm ghost" type="button" data-aj="-5" ${a} ${n<1?'disabled':''}>−5</button><span class="pax" role="group" aria-label="Comensales sin reserva"><button type="button" class="px" data-aj="-1" ${a} aria-label="Quitar un comensal" ${n<1?'disabled':''}>−</button><span class="pn">${n}<small>${n===1?'persona':'personas'}</small></span><button type="button" class="px" data-aj="1" ${a} aria-label="Añadir un comensal">+</button></span><button class="btn sm ghost" type="button" data-aj="5" ${a}>+5</button></div><p class="hint">Para quien llega sin reservar o para guardar sitio.</p></div>`;
+}
+function paxHtml(kind,id,uid,n){
+  const ids=`data-kind="${kind}" data-rid="${esc(id)}" data-uid="${esc(uid)}"`;
+  return `<span class="pax" role="group" aria-label="Comensales"><button type="button" class="px" data-pax="-1" ${ids} aria-label="Quitar un comensal" ${n<=1?'disabled':''}>−</button><span class="pn">${esc(n)}<small>${n===1?'persona':'personas'}</small></span><button type="button" class="px" data-pax="1" ${ids} aria-label="Añadir un comensal" ${n>=CAP?'disabled':''}>+</button></span>`;
+}
+function filaRes(r,{admin}){
+  const t=turnoDe(r.t),off=r.e==='cancelada',ya=r.f<hoy();
+  const ids=`data-rid="${esc(r.rid)}" data-uid="${esc(r.uid)}"`;
+  let acc='';
+  if(!off&&r.e!=='asistio'&&(admin||!ya)){
+    acc=`<div class="r-act">${admin?`<button class="btn sm ghost" type="button" data-act="asistio" ${ids}>Marcar asistió</button>`:''}<button class="btn sm ghost danger" type="button" data-act="cancelar" ${ids}>Cancelar reserva</button></div>`;
+  }
+  const com=(admin&&(r.e==='confirmada'||r.e==='asistio'))?paxHtml('r',r.rid,r.uid,r.n):`<span class="com" title="Comensales">${esc(r.n)}<small>${r.n===1?'persona':'personas'}</small></span>`;
+  const nota=(r.plato?`<br>Plato: <strong>${esc(r.plato.nombre)}</strong> × ${esc(r.plato.cant)}`:'')+(r.notas?`<br>Nota: ${esc(r.notas)}`:'');
+  const titulo=admin?esc(r.nombre):fmtCorto(r.f);
+  const sub=admin?`Tel. <strong>${esc(r.tel)}</strong> · Código ${esc(r.rid)}${nota}`:`${t?t.nombre:''} · Código ${esc(r.rid)}${nota}`;
+  return `<li class="res ${off?'off':''}"><div class="r-main">${titulo}</div><span class="pill ${esc(r.e)}">${ESTADOS[r.e]||esc(r.e)}</span><div class="r-chips"><span class="hora">${esc(r.h)}</span>${com}</div><div class="r-sub">${sub}</div>${acc}</li>`;
+}
+
+function pintarMis(){
+  const l=todasRes().filter(r=>S.mode==='local'||r.uid===S.uid).sort((a,b)=>(b.f+b.h).localeCompare(a.f+a.h));
+  const prox=l.filter(r=>r.f>=hoy()).reverse(), pas=l.filter(r=>r.f<hoy());
+  const lista=[...prox,...pas];
+  $('#mis-lista').innerHTML=lista.length?lista.map(r=>filaRes(r,{admin:false})).join('')
+    :`<li class="vacio">Todavía no tienes reservas. Pulsa «Reservar mesa» para hacer la primera.</li>`;
+}
+
+function pintarAdmin(){
+  if(!S.admin)return;
+  const f=$('#a-fecha').value;if(!okFecha(f))return;
+  const q=$('#a-q').value.trim().toLowerCase();
+  const tAdmin=TURNOS.filter(t=>abreEn(t,f)||usedOf(f,t.id)>0);
+  $('#a-resumen').innerHTML=tAdmin.map(t=>{
+    const used=usedOf(f,t.id),cerrado=!!S.bloq[f+'_'+t.id];
+    const seg=Math.min(20,Math.ceil(used/5));
+    const meter=Array.from({length:20},(_,i)=>`<i class="${i<seg?'on':''}"></i>`).join('');
+    return `<div class="a-card" style="--sc:var(--${t.id})">
+      <div class="t-head"><h3>${t.nombre}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
+      <div class="num">${used}<span> / ${CAP} comensales</span></div>
+      <div class="meter" aria-hidden="true">${meter}</div>
+      ${ajHtml(f,t.id)}
+      ${cerrado?'<p class="t-left cerrado">Turno cerrado a nuevas reservas</p>':''}
+      <button class="btn sm ghost" type="button" data-cerrar="${t.id}" data-v="${cerrado?'0':'1'}">${cerrado?'Reabrir turno':'Cerrar turno'}</button>
+    </div>`;
+  }).join('');
+  const del=todasRes().filter(r=>r.f===f).filter(r=>!q||[r.nombre,r.tel,r.rid].some(v=>String(v||'').toLowerCase().includes(q)));
+  const total=tAdmin.map(t=>{
+    const it=del.filter(r=>r.t===t.id).sort((a,b)=>a.h.localeCompare(b.h)||(a.creada||0)-(b.creada||0));
+    const act=todasRes().filter(r=>r.f===f&&r.t===t.id&&r.e!=='cancelada');
+    const cn=act.reduce((s,r)=>s+r.n,0);
+    return `<div class="grupo" style="--sc:var(--${t.id})"><h3>${t.nombre}<span class="hint">${act.length} ${act.length===1?'reserva':'reservas'} · ${cn} comensales</span></h3>${it.length?`<ul class="lista">${it.map(r=>filaRes(r,{admin:true})).join('')}</ul>`:'<p class="vacio">Sin reservas en este turno.</p>'}</div>`;
+  }).join('');
+  $('#a-lista').innerHTML=total;
+  const pm={};
+  todasRes().filter(r=>r.f===f&&r.e!=='cancelada'&&r.plato).forEach(r=>{pm[r.plato.nombre]=(pm[r.plato.nombre]||0)+r.plato.cant});
+  const pk=Object.keys(pm);
+  $('#a-platos-sum').innerHTML=pk.length?`<div class="gcard"><h3 style="font-size:18px">Platos pedidos este día</h3><div>${pk.map(k=>`<div class="plsum"><span>${esc(k)}</span><strong>× ${pm[k]}</strong></div>`).join('')}</div></div>`:'';
+}
+
+/* --- Grupos: utilidades de pintado --- */
+const drafts={};
+let subAdmin='dia';
+let paxBusy=false;
+function ponDrafts(){$$('[data-draft]').forEach(el=>{const v=drafts[el.dataset.draft];if(v!==undefined)el.value=v})}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.draft;if(k)drafts[k]=e.target.value});
+// Evita borrar lo que alguien está escribiendo cuando llega un cambio en vivo.
+function setHtml(el,html){
+  const a=document.activeElement;
+  let dk=null;
+  if(a&&el.contains(a)&&a.matches('input,textarea,select')){
+    if(a.value&&a.matches('input,textarea')){el.dataset.stale='1';return}
+    dk=a.dataset.draft||null;
+  }
+  el.dataset.stale='';el.innerHTML=html;ponDrafts();
+  if(dk){const n=el.querySelector('[data-draft="'+dk+'"]');if(n)n.focus()}
+}
+document.addEventListener('focusout',()=>{setTimeout(()=>{if($$('[data-stale="1"]').some(el=>!el.contains(document.activeElement)))render()},60)});
+
+function hiloHtml(x,lado){
+  const m=msgsDe(x.g,x.r);
+  const nom=k=>k.de==='c'?(lado==='c'?'Tú':esc(x.g.nombre)):(lado==='a'?'Tú (restaurante)':'Restaurante');
+  return `<div class="hilo">${m.length?m.map(k=>`<div class="bub ${k.de===lado?'yo':''}"><span class="quien">${nom(k)}</span>${esc(k.txt)}</div>`).join(''):'<p class="hint">Todavía no hay mensajes. Escribe para empezar la conversación.</p>'}</div>`;
+}
+function chatForm(x,lado){
+  return `<form class="chat-form" data-gid="${esc(x.gid)}" data-uid="${esc(x.uid)}" data-lado="${lado}"><input type="text" maxlength="500" placeholder="Escribe un mensaje…" aria-label="Mensaje" data-draft="m:${lado}:${esc(x.gid)}"><button class="btn sm primary" type="submit">Enviar</button></form>`;
+}
+function presuHtml(r,n){
+  const p=r.presupuesto;
+  return `<div class="presu"><div class="p-top"><span class="lbl">Presupuesto</span><strong class="p-imp">${eur(p.importe)}</strong></div><p class="hint">${eur(p.importe/n)} por persona · ${n} comensales${p.validez?` · válido hasta ${fmtCorto(p.validez)}`:''}</p>${p.detalle?`<p class="p-det">${esc(p.detalle)}</p>`:''}</div>`;
+}
+function resumenGrupo(g){
+  const t=turnoDe(g.t);
+  return `${fmtLargo(g.f)} · ${t?t.nombre:''} · ${esc(g.h)} aprox. · ${esc(g.n)} comensales · ${esc(g.tipo||'Evento')}${g.notas?`<br>Nota: ${esc(g.notas)}`:''}`;
+}
+function cardCliente(x){
+  const {g,r,e}=x,ids=`data-gid="${esc(x.gid)}" data-uid="${esc(x.uid)}"`;
+  const info={solicitada:'El restaurante está preparando tu presupuesto. Te avisará por teléfono o aquí mismo.',
+    presupuestada:'Revisa el presupuesto. Puedes aceptarlo o escribir para proponer cambios.',
+    aceptada:'Has aceptado el presupuesto. El restaurante confirmará tu reserva en breve.',
+    confirmada:`Reserva confirmada: tienes ${g.n} plazas reservadas.`,
+    rechazada:'El restaurante no puede atender esta solicitud.',cancelada:'Solicitud cancelada.'}[e];
+  let acc='';
+  if(e==='presupuestada')acc+=`<button class="btn sm primary" type="button" data-gact="aceptar" ${ids}>Aceptar presupuesto</button>`;
+  if(['solicitada','presupuestada','aceptada','confirmada'].includes(e))acc+=`<button class="btn sm ghost danger" type="button" data-gact="cancelar-c" data-two="1" ${ids}>Cancelar solicitud</button>`;
+  const activo=!['cancelada','rechazada'].includes(e);
+  return `<article class="gcard ${activo?'':'off'}">
+    <div class="g-top"><h3>${fmtCorto(g.f)} · ${esc(g.n)} personas</h3><span class="pill ${e}">${ESTG[e]}</span></div>
+    <p class="g-sub">${resumenGrupo(g)}</p>
+    <p class="g-info">${info}</p>
+    ${r.presupuesto&&activo?presuHtml(r,g.n):''}
+    ${acc?`<div class="g-actions">${acc}</div>`:''}
+    ${activo?hiloHtml(x,'c')+chatForm(x,'c'):''}
+  </article>`;
+}
+function pintarGrupos(){
+  const l=gruposTodos().filter(x=>S.mode==='local'||x.uid===S.uid).sort((a,b)=>(b.g.ts||0)-(a.g.ts||0));
+  $('#g-nuevo').disabled=!puedeReservar();
+  setHtml($('#g-lista'),l.length?l.map(cardCliente).join(''):'<p class="vacio">Aún no has pedido presupuesto para ningún grupo.</p>');
+}
+function cardAdmin(x){
+  const {g,r,e}=x,ids=`data-gid="${esc(x.gid)}" data-uid="${esc(x.uid)}"`;
+  const activo=!['cancelada','rechazada'].includes(e);
+  const pend=pendienteAdmin(x);
+  const t=turnoDe(g.t);
+  const puedePresu=['solicitada','presupuestada','aceptada'].includes(e);
+  const pr=r.presupuesto||{};
+  const form=puedePresu?`<form class="presu-form" ${ids}>
+      <div class="row2">
+        <div class="field"><label>Importe total (€)</label><input type="number" min="0" step="0.01" inputmode="decimal" data-draft="pi:${esc(x.gid)}" value="${pr.importe!=null?esc(pr.importe):''}"></div>
+        <div class="field"><label>Válido hasta</label><input type="date" data-draft="pv:${esc(x.gid)}" value="${esc(pr.validez||'')}"></div>
+      </div>
+      <div class="field"><label>Detalle (menú, bebidas, extras)</label><textarea rows="3" data-draft="pd:${esc(x.gid)}">${esc(pr.detalle||'')}</textarea></div>
+      <button class="btn sm primary" type="submit">${r.presupuesto?'Enviar nuevo presupuesto':'Enviar presupuesto'}</button>
+    </form>`:'';
+  let acc='';
+  if(e==='aceptada')acc+=`<button class="btn sm primary" type="button" data-gact="confirmar" ${ids}>Confirmar y reservar plazas</button>`;
+  if(['solicitada','presupuestada','aceptada'].includes(e))acc+=`<button class="btn sm ghost danger" type="button" data-gact="rechazar-a" data-two="1" ${ids}>Rechazar solicitud</button>`;
+  if(e==='confirmada')acc+=`<button class="btn sm ghost danger" type="button" data-gact="cancelar-a" data-two="1" ${ids}>Cancelar grupo</button>`;
+  return `<article class="gcard ${activo?'':'off'}">
+    <div class="g-top"><h3>${esc(g.nombre)}</h3><span class="pill ${e}">${e==='aceptada'?'Aceptado: confirmar':ESTG[e]}</span></div>
+    ${pend?'<p class="need">Requiere tu respuesta</p>':''}
+    <p class="g-sub">Teléfono: <strong>${esc(g.tel)}</strong><br>${resumenGrupo(g)}</p>
+    ${e==='confirmada'?`<div class="g-pax"><span class="lbl">Comensales</span>${paxHtml('g',x.gid,x.uid,g.n)}</div>`:''}
+    ${t&&e!=='confirmada'?`<p class="hint">Plazas ocupadas ese turno: ${usedOf(g.f,g.t)} de ${CAP}</p>`:''}
+    ${r.presupuesto&&!puedePresu?presuHtml(r,g.n):''}
+    ${form}
+    ${acc?`<div class="g-actions">${acc}</div>`:''}
+    ${activo?hiloHtml(x,'a')+chatForm(x,'a'):''}
+  </article>`;
+}
+function pintarAdminGrupos(){
+  if(!S.admin)return;
+  const l=gruposTodos().sort((a,b)=>{
+    const ra=['cancelada','rechazada'].includes(a.e)?2:pendienteAdmin(a)?0:1;
+    const rb=['cancelada','rechazada'].includes(b.e)?2:pendienteAdmin(b)?0:1;
+    return ra-rb||(b.g.ts||0)-(a.g.ts||0);
+  });
+  setHtml($('#ag-lista'),l.length?l.map(cardAdmin).join(''):'<p class="vacio">Todavía no hay solicitudes de grupos.</p>');
+}
+function pintarBadges(){
+  const n=S.admin?gruposTodos().filter(pendienteAdmin).length:0;
+  for(const id of ['#badge-g','#badge-g2']){const el=$(id);el.hidden=!n;el.textContent=n}
+}
+function sub(n){
+  subAdmin=n;
+  $('#a-dia').hidden=n!=='dia';$('#a-grupos').hidden=n!=='grupos';$('#a-platos').hidden=n!=='platos';$('#a-mes').hidden=n!=='mes';if(n==='mes')pintarMes(true);
+  $$('[data-sub]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sub===n)));
+  render();
+}
+
+function iniciales(n){
+  const w=String(n||'').split(/\s+/).filter(x=>x&&!/^restaura(nt|nte)$/i.test(x));
+  return (w.slice(0,2).map(x=>x[0]).join('')||'R').toUpperCase();
+}
+function pintarLogo(){
+  const p=S.pres,el=$('#logo'),src=p.logo||PRES0.logo;
+  const key=src?'img:'+src:'txt:'+iniciales(S.nombre);
+  if(el.dataset.k===key)return;el.dataset.k=key;
+  el.innerHTML=src?`<img src="${esc(src)}" alt="">`
+    :`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="var(--accent)"/><circle cx="24" cy="24" r="20" fill="none" stroke="var(--on-accent)" stroke-opacity=".45" stroke-width="1"/><text x="24" y="25.5" text-anchor="middle" dominant-baseline="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="700" font-size="17" letter-spacing="-.5" fill="var(--on-accent)">${esc(iniciales(S.nombre))}</text></svg>`;
+}
+function pintarCarta(){
+  const p=S.pres;
+  pintarLogo();
+  $('#a-logo-quitar').hidden=!p.logo||p.logo===PRES0.logo;
+  $('#c-nom').textContent=S.nombre;
+  $('#c-lugar').textContent=p.lugar||'';$('#c-lugar').hidden=!p.lugar;
+  $('#c-txt').textContent=p.texto||'';$('#c-txt').hidden=!p.texto;
+  $('#c-hor').innerHTML=TURNOS.map(t=>{
+    const ca=LANG==='ca',DN=ca?DIAS_CA:DIAS;
+    const d=t.dias?(t.dias.length===2?`${DN[t.dias[0]]} ${ca?'i':'y'} ${DN[t.dias[1]]}`:t.dias.map(i=>DN[i]).join(', ')):'';
+    return `<dt>${esc(t.nombre)}</dt><dd>${esc(t.ini)} – ${esc(t.fin)}${d?` · ${ca?'només':'solo'} ${esc(d)}`:''}</dd>`;
+  }).join('');
+  const ICO_TEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+  $('#c-tels').innerHTML=telsDe(p.tel).filter(okTel).map(t=>`<a class="btn sm c-ig tel" href="tel:${esc(t.replace(/[^0-9+]/g,''))}" aria-label="Llamar al ${esc(t)}">${ICO_TEL}<span>${esc(t)}</span></a>`).join('');
+  const ig=$('#c-ig');
+  if(okIg(p.ig)){ig.hidden=false;ig.href=`https://www.instagram.com/${p.ig}/`;$('#c-ig-t').textContent='@'+p.ig}
+  else ig.hidden=true;
+}
+function render(){
+  $('#nombre').textContent=S.nombre;
+  pintarCarta();
+  $('#tab-admin').hidden=!S.admin;
+  if(!S.admin&&!$('#v-admin').hidden)tab('reservar');
+  if(!$('#a-mes').hidden)pintarMes(false);
+  pintarAviso();pintarPie();pintarTurnos();pintarMis();pintarAdmin();pintarGrupos();pintarAdminGrupos();pintarBadges();pintarPlatosHome();pintarAdminPlatos();
+  if($('#dlg').open&&!$('#frm').hidden)refrescarDialogo();
+}
+
+function tab(n){
+  for(const x of ['reservar','mis','grupos','admin']){
+    $('#v-'+x).hidden=x!==n;
+    $('#tab-'+x).setAttribute('aria-selected',String(x===n));
+  }
+  render();
+}
+
+/* ---------- Diálogo de reserva ---------- */
+const D={f:'',t:null,h:null,n:2,pl:null,pc:2,pcAuto:true};
+function abrir({f,t,plato}={}){
+  D.f=okFecha(f)?f:hoy();D.t=t||null;D.h=null;D.n=2;D.pl=plato||null;D.pcAuto=true;
+  const dlg=$('#dlg');
+  $('#dlg-t').textContent=S.admin&&!$('#v-admin').hidden?'Nueva reserva':'Reservar mesa';
+  $('#f-fecha').min=hoy();$('#f-fecha').max=addDias(hoy(),90);$('#f-fecha').value=D.f;
+  $('#frm').hidden=false;$('#ok').hidden=true;$('#f-msg').textContent='';
+  refrescarDialogo();
+  if(!dlg.open)dlg.showModal();
+}
+function refrescarDialogo(){
+  const f=D.f;
+  const est=Object.fromEntries(TURNOS.map(t=>[t.id,estadoTurno(f,t)]));
+  if(!D.t||est[D.t]!=='abierto'){D.t=(TURNOS.find(t=>est[t.id]==='abierto')||{}).id||null;D.h=null}
+  $('#f-turnos').innerHTML=turnosDe(f).map(t=>{
+    const st=est[t.id],left=Math.max(0,CAP-usedOf(f,t.id));
+    return `<label class="opt" style="--sc:var(--${t.id})"><input type="radio" name="turno" value="${t.id}" ${D.t===t.id?'checked':''} ${st!=='abierto'?'disabled':''}><span class="o-n">${t.nombre}</span><span class="o-h">${t.ini} – ${t.fin}</span><span class="o-s">${textoEstado(st,left).replace(' de '+CAP,'')}</span></label>`;
+  }).join('');
+  const t=D.t?turnoDe(D.t):null;
+  const horas=t?horasLibres(f,t):[];
+  if(!horas.includes(D.h))D.h=horas[0]||null;
+  $('#f-horas').innerHTML=horas.length?horas.map(h=>`<label class="chip"><input type="radio" name="hora" value="${h}" ${D.h===h?'checked':''}>${h}</label>`).join(''):'<p class="hint">No hay horas disponibles para este día.</p>';
+  const left=t?Math.max(0,CAP-usedOf(f,t.id)):0;
+  const max=t?Math.max(1,Math.min(MAXP,left)):MAXP;
+  D.n=Math.max(1,Math.min(D.n,max));
+  $('#n-val').textContent=D.n;
+  $('#n-menos').disabled=D.n<=1;$('#n-mas').disabled=!t||D.n>=max;
+  const tope=!!t&&max<MAXP&&D.n>=max;
+  $('#n-hint').textContent=t?`Máximo ${MAXP} por reserva.${S.admin?` Quedan ${left} plazas.`:''}${tope?' No hay sitio para más comensales en este turno: elige otro turno o pide presupuesto para grupos.':''}`:'Elige un día con turnos disponibles.';
+  const pls=platosPara(D.f);
+  if(D.pl&&!pls.some(x=>x.id===D.pl))D.pl=null;
+  $('#f-plato-w').hidden=!pls.length;
+  $('#f-platos').innerHTML=`<label class="opt" style="--sc:var(--muted)"><input type="radio" name="plato" value="" ${!D.pl?'checked':''}><span class="o-n">Sin plato por ahora</span><span class="o-h">Lo elegiré en el restaurante</span></label>`
+    +pls.map(x=>`<label class="opt" style="--sc:var(--accent)"><input type="radio" name="plato" value="${esc(x.id)}" ${D.pl===x.id?'checked':''}>${x.foto?`<img class="pl-img" src="${esc(x.foto)}" alt="" loading="lazy">`:''}<span class="o-n">${esc(x.nombre)}</span><span class="o-h">${tipoPlato(x)}</span></label>`).join('');
+  if(D.pcAuto)D.pc=D.n;
+  D.pc=Math.max(1,Math.min(D.pc,D.n));
+  $('#f-pcant-w').hidden=!D.pl;
+  $('#f-pcant').innerHTML=Array.from({length:D.n},(_,i)=>`<option value="${i+1}" ${D.pc===i+1?'selected':''}>${i+1}</option>`).join('');
+  $('#f-go').disabled=!t||!D.h;
+}
+function cerrarDialogo(){const d=$('#dlg');if(d.open)d.close()}
+
+$('#f-fecha').addEventListener('change',e=>{D.f=e.target.value;D.t=null;D.h=null;refrescarDialogo()});
+$('#f-turnos').addEventListener('change',e=>{if(e.target.name==='turno'){D.t=e.target.value;D.h=null;refrescarDialogo()}});
+$('#f-horas').addEventListener('change',e=>{if(e.target.name==='hora'){D.h=e.target.value;refrescarDialogo()}});
+$('#n-menos').addEventListener('click',()=>{D.n--;refrescarDialogo()});
+$('#n-mas').addEventListener('click',()=>{D.n++;refrescarDialogo()});
+$('#f-platos').addEventListener('change',e=>{if(e.target.name==='plato'){D.pl=e.target.value||null;D.pcAuto=true;refrescarDialogo()}});
+$('#f-pcant').addEventListener('change',e=>{D.pc=+e.target.value;D.pcAuto=false;refrescarDialogo()});
+$('#dlg-x').addEventListener('click',cerrarDialogo);
+$('#ok-x').addEventListener('click',cerrarDialogo);
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarDialogo()});
+
+$('#frm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=t=>{$('#f-msg').textContent=t};msg('');
+  const nombre=$('#f-nombre').value.trim(),tel=$('#f-tel').value.trim();
+  if(!D.t||!D.h)return msg('Elige un turno y una hora.');
+  if(nombre.length<2)return msg('Escribe el nombre de la reserva.');
+  if(!/^[0-9 +()\-]{9,20}$/.test(tel))return msg('Escribe un teléfono válido, por ejemplo 612 345 678.');
+  if(!B||!puedeReservar())return msg('No tienes permiso para reservar en esta página.');
+  let plato=null;
+  if(D.pl){
+    const pl=S.platos[D.pl];
+    if(!pl||!pl.publicado)return msg('Ese plato ya no está disponible. Elige otro o reserva sin plato.');
+    plato={id:D.pl,nombre:pl.nombre,cant:D.pc};
+  }
+  const btn=$('#f-go');btn.disabled=true;btn.textContent='Reservando…';
+  const rec={id:codigo(),f:D.f,t:D.t,h:D.h,n:D.n,nombre,tel,notas:$('#f-notas').value.trim(),...(plato?{plato}:{})};
+  try{
+    await B.create(rec);
+    const t=turnoDe(rec.t);
+    $('#frm').hidden=true;$('#ok').hidden=false;
+    $('#ok-t').textContent=`Reserva confirmada, ${nombre}.`;
+    $('#ok-cod').textContent=rec.id;
+    $('#ok-d').textContent=`${fmtLargo(rec.f)} · ${rec.h} · ${t.nombre} · ${rec.n} ${rec.n===1?'persona':'personas'}.${rec.plato?` Plato: ${rec.plato.nombre} × ${rec.plato.cant}.`:''} Guarda este código por si necesitas modificar la reserva.`;
+    $('#frm').reset();
+    $('#ok-x').focus();
+  }catch(err){
+    const c=err&&err.code;
+    msg(c==='full'?'No queda sitio para tantos comensales en este turno. Prueba con menos comensales, con otro turno o pide presupuesto para grupos.'
+      :c==='closed'?'Este turno está cerrado. Elige otro.'
+      :c==='busy'?'Hay muchas reservas a la vez. Inténtalo de nuevo en unos segundos.'
+      :'No se pudo guardar la reserva. Inténtalo de nuevo.');
+    refrescarDialogo();
+  }finally{btn.textContent='Confirmar reserva';btn.disabled=!D.t||!D.h}
+});
+
+/* ---------- Eventos de la página ---------- */
+document.addEventListener('click',async e=>{
+  const tb=e.target.closest('[data-tab]');if(tb)return tab(tb.dataset.tab);
+  const rs=e.target.closest('[data-reservar]');if(rs)return abrir({f:$('#fecha').value,t:rs.dataset.reservar});
+  const dia=e.target.closest('[data-dia]');if(dia){$('#fecha').value=addDias(hoy(),+dia.dataset.dia);pintarTurnos();return pintarPlatosHome()}
+  const ad=e.target.closest('[data-adia]');if(ad){
+    const n=+ad.dataset.adia;$('#a-fecha').value=n===0?hoy():addDias($('#a-fecha').value||hoy(),n);return pintarAdmin()}
+  const ce=e.target.closest('[data-cerrar]');if(ce){
+    ce.disabled=true;
+    try{await B.setCerrado($('#a-fecha').value,ce.dataset.cerrar,ce.dataset.v==='1');toast(ce.dataset.v==='1'?'Turno cerrado.':'Turno reabierto.')}
+    catch{toast('No se pudo cambiar el turno.');ce.disabled=false}
+    return;
+  }
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const {act,rid,uid}=b.dataset;
+  if(act==='cancelar'&&!b.classList.contains('armed')){
+    const orig=b.textContent;b.classList.add('armed');b.textContent='¿Seguro? Pulsa otra vez';
+    setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent=orig}},4000);
+    return;
+  }
+  b.disabled=true;
+  try{await B.setEstado(rid,uid,act==='cancelar'?'cancelada':'asistio');toast(act==='cancelar'?'Reserva cancelada.':'Marcada como asistida.')}
+  catch{toast('No se pudo actualizar la reserva.');b.disabled=false}
+});
+$('#btnReservar').addEventListener('click',()=>abrir({f:$('#fecha').value}));
+$('#fecha').addEventListener('change',()=>{pintarTurnos();pintarPlatosHome()});
+$('#a-fecha').addEventListener('change',pintarAdmin);
+$('#a-q').addEventListener('input',pintarAdmin);
+$('#a-nueva').addEventListener('click',()=>abrir({f:$('#a-fecha').value}));
+$('#a-guardar').addEventListener('click',async()=>{
+  const n=$('#a-nombre').value.trim();if(!n)return toast('Escribe un nombre.');
+  const ig=$('#a-ig').value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');
+  if(ig&&!okIg(ig))return toast('El usuario de Instagram solo puede tener letras, números, puntos y guiones bajos.');
+  const telc=$('#a-telc').value.trim();
+  if(telc&&!telsDe(telc).every(okTel))return toast('Escribe teléfonos válidos separados por • o por comas, por ejemplo 642 02 31 60 • 655 406 392.');
+  const pres={lugar:$('#a-lugar').value.trim(),ig,texto:$('#a-texto').value.trim(),tel:telc};
+  try{await B.setLocal(n,pres);$('#a-ig').value=ig;toast('Presentación guardada.')}catch{toast('No se pudo guardar la presentación.')}
+});
+
+/* ---------- Grupos: formulario y acciones ---------- */
+function armar(b){
+  if(b.dataset.two!=='1'||b.classList.contains('armed'))return true;
+  const o=b.textContent;b.classList.add('armed');b.textContent='¿Seguro? Pulsa otra vez';
+  setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent=o}},4000);
+  return false;
+}
+function horasGrupo(){
+  const t=turnoDe($('#g-turno').value);
+  $('#g-hora').innerHTML=t.horas.map(h=>`<option>${h}</option>`).join('');
+}
+function opcionesGrupo(pref){
+  const f=$('#g-fecha').value,sel=$('#g-turno'),cur=pref||sel.value,l=turnosDe(f);
+  sel.innerHTML=l.map(t=>`<option value="${t.id}">${t.nombre} (${t.ini}–${t.fin})</option>`).join('');
+  sel.value=l.some(t=>t.id===cur)?cur:l[0].id;
+  horasGrupo();
+}
+function abrirGrupo(){
+  const d=$('#gdlg');
+  $('#g-fecha').min=hoy();$('#g-fecha').max=addDias(hoy(),365);$('#g-fecha').value=addDias(hoy(),7);
+  opcionesGrupo('comida');
+  $('#g-msg').textContent='';$('#gfrm').hidden=false;$('#g-ok').hidden=true;
+  if(!d.open)d.showModal();
+}
+$('#g-turno').addEventListener('change',horasGrupo);
+$('#g-fecha').addEventListener('change',()=>opcionesGrupo());
+$('#g-nuevo').addEventListener('click',abrirGrupo);
+$('#d-grupo').addEventListener('click',()=>{cerrarDialogo();abrirGrupo();});
+$('#gdlg-x').addEventListener('click',()=>$('#gdlg').close());
+$('#g-ok-x').addEventListener('click',()=>$('#gdlg').close());
+$('#gdlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#gfrm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=t=>{$('#g-msg').textContent=t};msg('');
+  const f=$('#g-fecha').value,n=parseInt($('#g-n').value,10);
+  const nombre=$('#g-nombre').value.trim(),tel=$('#g-tel').value.trim();
+  if(!okFecha(f)||f<hoy())return msg('Elige un día a partir de hoy.');
+  if(!abreEn(turnoDe($('#g-turno').value),f))return msg('La cena solo se sirve los viernes y los sábados.');
+  if(!(n>=GRUPO_MIN&&n<=CAP))return msg(`El grupo debe ser de ${GRUPO_MIN} a ${CAP} comensales.`);
+  if(nombre.length<2)return msg('Escribe tu nombre.');
+  if(!/^[0-9 +()\-]{9,20}$/.test(tel))return msg('Escribe un teléfono válido, por ejemplo 612 345 678.');
+  if(!B||!puedeReservar())return msg('No tienes permiso para enviar solicitudes en esta página.');
+  const btn=$('#g-go');btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    await B.crearGrupo({id:codigo(),f,t:$('#g-turno').value,h:$('#g-hora').value,n,nombre,tel,tipo:$('#g-tipo').value,notas:$('#g-notas').value.trim()});
+    $('#gfrm').hidden=true;$('#g-ok').hidden=false;$('#gfrm').reset();$('#g-ok-x').focus();
+  }catch{msg('No se pudo enviar la solicitud. Inténtalo de nuevo.')}
+  finally{btn.disabled=false;btn.textContent='Enviar solicitud'}
+});
+document.addEventListener('click',async e=>{
+  const sb=e.target.closest('[data-sub]');if(sb)return sub(sb.dataset.sub);
+  const errPax=err=>err&&err.code==='full'?'No hay sitio para más comensales en este turno.':err&&err.code==='busy'?'Hay muchas operaciones a la vez. Inténtalo otra vez.':`No se pudo guardar el cambio${err&&(err.code||err.message)?` (${err.code||err.message})`:''}.`;
+  const aj=e.target.closest('[data-aj]');
+  if(aj){
+    if(paxBusy)return;
+    const {f,t}=aj.dataset,cur=ajusteDe(f,t),n=Math.max(0,cur+(+aj.dataset.aj));
+    if(n===cur)return;
+    paxBusy=true;
+    try{await B.setAjuste(f,t,n);toast(`Comensales sin reserva: ${n}.`)}
+    catch(err){if(!err||(err.code!=='full'&&err.code!=='busy'))console.error(err);toast(err&&err.code==='full'?(err.left===0?'El turno ya está completo.':err.left===1?'Solo queda 1 plaza en este turno.':`Solo quedan ${err.left} plazas en este turno.`):errPax(err))}
+    finally{paxBusy=false}
+    return;
+  }
+  const px=e.target.closest('[data-pax]');
+  if(px){
+    if(paxBusy)return;
+    const {kind,rid,uid}=px.dataset;
+    const it=((kind==='g'?S.grp:S.res)[uid]||{})[rid];if(!it)return;
+    const n=it.n+(+px.dataset.pax);if(n<1||n>CAP)return;
+    paxBusy=true;
+    try{await B.setComensales(kind,rid,uid,n);toast(`Ahora son ${n} ${n===1?'persona':'personas'}.`)}
+    catch(err){if(!err||(err.code!=='full'&&err.code!=='busy'))console.error(err);toast(err&&err.code==='full'?`No hay sitio: esta reserva puede tener como máximo ${err.left} ${err.left===1?'comensal':'comensales'}.`:errPax(err))}
+    finally{paxBusy=false}
+    return;
+  }
+  const ga=e.target.closest('[data-gact]');if(!ga)return;
+  if(!armar(ga))return;
+  const {gact,gid,uid}=ga.dataset;ga.disabled=true;
+  try{
+    if(gact==='aceptar'){await B.aceptar(gid,uid,(S.resp[uid]||{})[gid].v);toast('Presupuesto aceptado.')}
+    else if(gact==='cancelar-c'){await B.cancelarGrupo(gid,uid);toast('Solicitud cancelada.')}
+    else if(gact==='confirmar'){await B.confirmarGrupo(gid,uid);toast('Grupo confirmado y plazas reservadas.')}
+    else if(gact==='rechazar-a'){await B.adminEstado(gid,uid,'rechazada');toast('Solicitud rechazada.')}
+    else if(gact==='cancelar-a'){await B.adminEstado(gid,uid,'cancelada');toast('Grupo cancelado.')}
+  }catch(err){
+    toast(err&&err.code==='full'?`No caben: solo quedan ${err.left} plazas en ese turno.`:err&&err.code==='busy'?'Hay muchas operaciones a la vez. Inténtalo otra vez.':'No se pudo completar la acción.');
+    ga.disabled=false;
+  }
+});
+document.addEventListener('submit',async e=>{
+  const f=e.target;
+  if(f.classList.contains('chat-form')){
+    e.preventDefault();
+    const inp=f.querySelector('input'),txt=inp.value.trim();if(!txt)return;
+    const {gid,uid,lado}=f.dataset;
+    try{await B.mensaje(gid,uid,lado,txt);delete drafts[inp.dataset.draft];inp.value='';render()}
+    catch{toast('No se pudo enviar el mensaje.')}
+  }else if(f.classList.contains('presu-form')){
+    e.preventDefault();
+    const {gid,uid}=f.dataset;
+    const imp=parseFloat(f.querySelector('[data-draft^="pi:"]').value);
+    if(!(imp>0))return toast('Escribe un importe total mayor que cero.');
+    const validez=f.querySelector('[data-draft^="pv:"]').value;
+    const detalle=f.querySelector('[data-draft^="pd:"]').value.trim();
+    try{
+      await B.presupuesto(gid,uid,{importe:Math.round(imp*100)/100,detalle,validez});
+      for(const k of ['pi','pv','pd'])delete drafts[k+':'+gid];
+      toast('Presupuesto enviado al cliente.');render();
+    }catch{toast('No se pudo enviar el presupuesto.')}
+  }
+});
+
+/* ---------- Plato del día ---------- */
+const tipoPlato=p=>p.tipo==='temporada'?'Plato de temporada':'Recomendación del chef Cristian';
+function platosPara(f){
+  return Object.entries(S.platos||{}).map(([id,p])=>({id,...p}))
+    .filter(p=>p.publicado&&(p.tipo==='temporada'||!p.fecha||p.fecha===f))
+    .sort((a,b)=>((a.tipo==='temporada')-(b.tipo==='temporada'))||(a.ts||0)-(b.ts||0));
+}
+function plTipoSel(){return ($('#pl-tipo input:checked')||{}).value||'dia'}
+function plTipoUI(){$('#pl-fecha-w').hidden=plTipoSel()==='temporada'}
+$('#pl-tipo').addEventListener('change',plTipoUI);
+function pintarPlatosHome(){
+  const l=platosPara($('#fecha').value);
+  $('#platos-home').hidden=!l.length;
+  $('#ph-lista').innerHTML=l.map(p=>`<article class="pcard">${p.foto?`<img class="pl-img" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="p-tipo">${tipoPlato(p)}</span><h3>${esc(p.nombre)}</h3>${p.desc?`<p class="hint">${esc(p.desc)}</p>`:''}<button class="btn sm ghost" type="button" data-plato-reservar="${esc(p.id)}" ${puedeReservar()?'':'disabled'}>Reservar con este plato</button></article>`).join('');
+}
+function pintarAdminPlatos(){
+  if(!S.admin)return;
+  const l=Object.entries(S.platos||{}).map(([id,p])=>({id,...p})).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  setHtml($('#pl-lista'),l.length?l.map(p=>`<article class="pcard">
+    ${p.foto?`<img class="pl-img" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:''}
+    <span class="p-tipo">${tipoPlato(p)} · ${p.tipo==='temporada'?'mientras esté publicado':p.fecha?`solo ${fmtCorto(p.fecha)}`:'todos los días'}</span>
+    <h3>${esc(p.nombre)}</h3>
+    ${p.desc?`<p class="hint">${esc(p.desc)}</p>`:''}
+    <div><span class="pill ${p.publicado?'confirmada':'solicitada'}">${p.publicado?'Publicado':'Oculto'}</span></div>
+    <div class="g-actions">
+      <button class="btn sm ${p.publicado?'ghost':'primary'}" type="button" data-pl="pub" data-id="${esc(p.id)}">${p.publicado?'Ocultar':'Publicar'}</button>
+      <button class="btn sm ghost" type="button" data-pl="edit" data-id="${esc(p.id)}">Editar</button>
+      <button class="btn sm ghost danger" type="button" data-pl="del" data-two="1" data-id="${esc(p.id)}">Eliminar</button>
+    </div></article>`).join(''):'<p class="vacio">Todavía no has añadido platos. Usa el formulario de arriba para publicar una recomendación del chef Cristian o un plato de temporada.</p>');
+}
+let plFoto={url:'',id:'',pending:null,pendingUrl:'',oldId:''};
+function pintarPrev(){
+  const src=plFoto.pendingUrl||plFoto.url;
+  $('#pl-prev').hidden=!src;
+  if(src)$('#pl-prev-img').src=src;else $('#pl-prev-img').removeAttribute('src');
+}
+// Reduce la foto antes de subirla: lado máximo 1000 px, JPEG.
+function reducirImagen(file,max=1000,tipo='image/jpeg'){
+  return new Promise((ok,ko)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>b?ok(b):ko(new Error('imagen')),tipo,0.82);
+    };
+    im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('imagen'))};
+    im.src=u;
+  });
+}
+const aDataUrl=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b)});
+async function subirFoto(blob){
+  if(S.assets){const r=await S.assets.upload(blob);return {url:r.url,id:r.id}}
+  if(S.mode==='local')return {url:await aDataUrl(blob),id:''};
+  throw new Error('sin permiso');
+}
+$('#pl-foto').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  $('#pl-msg').textContent='';
+  if(S.mode==='cloud'&&!S.assets){$('#pl-msg').textContent='No tienes permiso para subir fotos en esta página.';e.target.value='';return}
+  try{
+    const b=await reducirImagen(f);
+    if(plFoto.pendingUrl)URL.revokeObjectURL(plFoto.pendingUrl);
+    plFoto.pending=b;plFoto.pendingUrl=URL.createObjectURL(b);pintarPrev();
+  }catch{$('#pl-msg').textContent='No se pudo leer esa imagen. Prueba con una foto JPG o PNG.';e.target.value=''}
+});
+$('#pl-quitar').addEventListener('click',()=>{
+  if(plFoto.pendingUrl)URL.revokeObjectURL(plFoto.pendingUrl);
+  plFoto.url='';plFoto.id='';plFoto.pending=null;plFoto.pendingUrl='';$('#pl-foto').value='';pintarPrev();
+});
+function platoReset(){
+  $('#pl-form').reset();$('#pl-id').value='';$('#pl-ft').textContent='Publicar un plato';plTipoUI();
+  $('#pl-go').textContent='Guardar plato';$('#pl-cancel').hidden=true;$('#pl-msg').textContent='';
+  plFoto={url:'',id:'',pending:null,pendingUrl:'',oldId:''};pintarPrev();
+}
+$('#pl-cancel').addEventListener('click',platoReset);
+$('#pl-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=t=>{$('#pl-msg').textContent=t};msg('');
+  const nombre=$('#pl-nombre').value.trim();
+  if(nombre.length<2)return msg('Escribe el nombre del plato.');
+  const id=$('#pl-id').value||codigo(),pub=$('#pl-pub').checked;
+  const btn=$('#pl-go'),txt=btn.textContent;btn.disabled=true;btn.textContent='Guardando…';
+  let foto=plFoto.url||'',fotoId=plFoto.id||'';
+  try{
+    if(plFoto.pending){
+      try{const r=await subirFoto(plFoto.pending);foto=r.url;fotoId=r.id}
+      catch{msg('No se pudo subir la foto. Prueba con otra imagen o guarda el plato sin foto.');return}
+    }
+    const tipo=plTipoSel();
+    await B.guardarPlato({id,nombre,tipo,desc:$('#pl-desc').value.trim(),fecha:tipo==='temporada'?'':($('#pl-fecha').value||''),publicado:pub,foto,fotoId});
+    if(plFoto.oldId&&plFoto.oldId!==fotoId&&S.assets){try{await S.assets.delete(plFoto.oldId)}catch{}}
+    toast(pub?'Plato publicado.':'Plato guardado como oculto.');platoReset();
+  }catch{msg('No se pudo guardar el plato. Inténtalo de nuevo.')}
+  finally{btn.disabled=false;if(/…$/.test(btn.textContent))btn.textContent=txt}
+});
+document.addEventListener('click',async e=>{
+  const pr=e.target.closest('[data-plato-reservar]');
+  if(pr)return abrir({f:$('#fecha').value,plato:pr.dataset.platoReservar});
+  const pb=e.target.closest('[data-pl]');if(!pb)return;
+  const id=pb.dataset.id,p=S.platos[id];if(!p)return;
+  if(pb.dataset.pl==='edit'){
+    $('#pl-id').value=id;$('#pl-nombre').value=p.nombre;$('#pl-desc').value=p.desc||'';
+    $$('#pl-tipo input').forEach(i=>{i.checked=i.value===(p.tipo==='temporada'?'temporada':'dia')});plTipoUI();
+    plFoto={url:p.foto||'',id:p.fotoId||'',pending:null,pendingUrl:'',oldId:p.fotoId||''};$('#pl-foto').value='';pintarPrev();
+    $('#pl-fecha').value=p.fecha||'';$('#pl-pub').checked=!!p.publicado;
+    $('#pl-ft').textContent='Editar plato';$('#pl-go').textContent='Guardar cambios';$('#pl-cancel').hidden=false;
+    $('#pl-form').scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  if(!armar(pb))return;
+  pb.disabled=true;
+  try{
+    if(pb.dataset.pl==='pub'){await B.guardarPlato({id,publicado:!p.publicado});toast(p.publicado?'Plato oculto a los clientes.':'Plato publicado.')}
+    else{await B.borrarPlato(id);if($('#pl-id').value===id)platoReset();toast('Plato eliminado.')}
+  }catch{toast('No se pudo completar la acción.');pb.disabled=false}
+});
+
+/* ---------- Logotipo ---------- */
+$('#a-logo').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(S.mode==='cloud'&&!S.assets){toast('No tienes permiso para subir imágenes.');e.target.value='';return}
+  try{
+    const b=await reducirImagen(f,400,'image/png');
+    const r=await subirFoto(b),old=S.pres.logoId;
+    await B.setLogo(r.url,r.id);
+    if(old&&old!==r.id&&S.assets){try{await S.assets.delete(old)}catch{}}
+    toast('Logotipo guardado.');
+  }catch{toast('No se pudo subir el logotipo. Prueba con otra imagen.')}
+  finally{e.target.value=''}
+});
+$('#a-logo-quitar').addEventListener('click',async()=>{
+  const old=S.pres.logoId;
+  try{await B.setLogo('','');if(old&&S.assets){try{await S.assets.delete(old)}catch{}}toast('Logotipo quitado.')}
+  catch{toast('No se pudo quitar el logotipo.')}
+});
+
+/* ---------- Resumen del mes (solo restaurante) ---------- */
+const mesDe=f=>f.slice(0,7);
+const mesHoy=()=>hoy().slice(0,7);
+const mesMas=(m,n)=>{const d=new Date(m+'-01T12:00:00');d.setMonth(d.getMonth()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const MES={mes:'',datos:null,cargando:false};
+// Datos del mes con la misma forma en todos los modos: del servidor (Supabase) o de lo ya cargado.
+async function datosMes(m){
+  if(B&&B.resumenMes)return B.resumenMes(m);
+  const res=todasRes().filter(r=>mesDe(r.f)===m).map(r=>({f:r.f,t:r.t,n:r.n,e:r.e,plato:r.plato}));
+  const grp=gruposTodos().filter(x=>mesDe(x.g.f)===m).map(x=>({f:x.g.f,t:x.g.t,n:x.g.n,e:x.e}));
+  const aj={};for(const u in S.ocup)for(const k in S.ocup[u]){const x=S.ocup[u][k];if(k.startsWith('AJ_')&&mesDe(x.f)===m)aj[x.f+'_'+x.t]=(aj[x.f+'_'+x.t]||0)+x.n}
+  const bloq={};for(const k in S.bloq)if(mesDe(k)===m)bloq[k]=1;
+  const inc=B&&B.incidenciasMes?await B.incidenciasMes(m):null;
+  return {res,grp,aj,bloq,inc};
+}
+function htmlMes(m,d){
+  const h=hoy(),pas=f=>f<=h,suma=(l,f)=>l.reduce((a,x)=>a+(f?f(x):x.n),0);
+  const resHechas=d.res.filter(r=>pas(r.f)&&r.e!=='cancelada');
+  const asist=resHechas.filter(r=>r.e==='asistio'),sinMarcar=resHechas.filter(r=>r.e==='confirmada'&&r.f<h);
+  const grpHechos=d.grp.filter(g=>pas(g.f)&&g.e==='confirmada');
+  const sinRes=Object.entries(d.aj).filter(([k])=>pas(k.slice(0,10))).reduce((a,[,n])=>a+n,0);
+  const total=suma(resHechas)+suma(grpHechos)+sinRes;
+  const porDia={},porTurno={almuerzo:0,comida:0,cena:0},lleno={};
+  const add=(f,t,n)=>{porDia[f]=(porDia[f]||0)+n;porTurno[t]=(porTurno[t]||0)+n;const k=f+'_'+t;lleno[k]=(lleno[k]||0)+n};
+  resHechas.forEach(r=>add(r.f,r.t,r.n));grpHechos.forEach(g=>add(g.f,g.t,g.n));
+  for(const [k,n] of Object.entries(d.aj))if(pas(k.slice(0,10)))add(k.slice(0,10),k.slice(11),n);
+  const dias=Object.keys(porDia).filter(f=>porDia[f]>0);
+  const media=dias.length?Math.round(total/dias.length):0;
+  const top=dias.sort((a,b)=>porDia[b]-porDia[a]).slice(0,5);
+  const prox=d.res.filter(r=>!pas(r.f)&&r.e==='confirmada'),proxG=d.grp.filter(g=>!pas(g.f)&&g.e==='confirmada');
+  const platos={};d.res.filter(r=>r.plato&&r.e!=='cancelada').forEach(r=>{platos[r.plato.nombre]=(platos[r.plato.nombre]||0)+(+r.plato.cant||1)});
+  const canc=d.res.filter(r=>r.e==='cancelada'),gNo=d.grp.filter(g=>g.e==='cancelada'||g.e==='rechazada');
+  const cerrados=Object.keys(d.bloq).sort(),completos=Object.keys(lleno).filter(k=>lleno[k]>=CAP).sort();
+  const nomT=t=>(turnoDe(t)||{}).nombre||'';
+  const fila=(a,b)=>`<div class="plsum"><span>${a}</span><strong>${b}</strong></div>`;
+  const card=(lbl,n,sub)=>`<article class="a-card"><span class="lbl">${lbl}</span><p class="num">${n}</p>${sub?`<p class="hint">${sub}</p>`:''}</article>`;
+  const titulo=new Date(m+'-01T12:00:00').toLocaleDateString(loc(),{month:'long',year:'numeric'});
+  let incAuto='';
+  if(canc.length)incAuto+=fila('Reservas canceladas',`${canc.length} · ${suma(canc)} pers.`);
+  if(sinMarcar.length)incAuto+=fila('Reservas pasadas sin marcar «Asistió»',`${sinMarcar.length} · ${suma(sinMarcar)} pers.`);
+  if(gNo.length)incAuto+=fila('Grupos cancelados o rechazados',`${gNo.length} · ${suma(gNo)} pers.`);
+  cerrados.forEach(k=>{incAuto+=fila('Turno cerrado',`${fmtCorto(k.slice(0,10))} · ${nomT(k.slice(11))}`)});
+  completos.forEach(k=>{incAuto+=fila('Aforo completo',`${fmtCorto(k.slice(0,10))} · ${nomT(k.slice(11))}`)});
+  const manual=(d.inc||[]).slice().sort((a,b)=>a.f.localeCompare(b.f));
+  const incMan=manual.map(i=>`<li class="res"><div class="r-main">${fmtCorto(i.f)}${i.t?` · ${esc(nomT(i.t))}`:''}</div><button class="btn sm ghost danger" type="button" data-inc-borrar="${esc(i.id)}">Borrar</button><div class="r-sub p-det">${esc(i.texto)}</div></li>`).join('');
+  return `<h2 class="sec-title">Resumen de <span data-i18n-skip>${esc(titulo)}</span></h2>
+  <div class="a-resumen">
+    ${card('Comensales atendidos',total,dias.length?`<span>Media por día de servicio:</span> <strong>${media}</strong>`:'')}
+    ${card('Con reserva',suma(resHechas),`<span>Marcadas «Asistió»:</span> <strong>${suma(asist)}</strong>`)}
+    ${card('Grupos',suma(grpHechos),`<span>Grupos confirmados:</span> <strong>${grpHechos.length}</strong>`)}
+    ${card('Sin reserva',sinRes,'')}
+  </div>
+  <section class="gcard"><h3>Por turno</h3>${TURNOS.map(t=>fila(t.nombre,porTurno[t.id]||0)).join('')}</section>
+  ${top.length?`<section class="gcard"><h3>Días con más comensales</h3>${top.map(f=>fila(fmtCorto(f),porDia[f])).join('')}</section>`:''}
+  ${Object.keys(platos).length?`<section class="gcard"><h3>Platos pedidos</h3>${Object.entries(platos).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="plsum"><span data-i18n-skip>${esc(n)}</span><strong>${c}</strong></div>`).join('')}</section>`:''}
+  ${prox.length||proxG.length?`<section class="gcard"><h3>Todavía por llegar este mes</h3>${fila('Reservas confirmadas',`${prox.length} · ${suma(prox)} pers.`)}${proxG.length?fila('Grupos confirmados',`${proxG.length} · ${suma(proxG)} pers.`):''}</section>`:''}
+  <section class="gcard"><h3>Incidencias</h3>
+    ${incAuto||incMan?'':'<p class="hint">Sin incidencias este mes.</p>'}
+    ${incAuto}
+    ${d.inc===null?'':incMan?`<span class="lbl">Anotadas por el restaurante</span><ul class="lista">${incMan}</ul>`:''}
+  </section>`;
+}
+async function pintarMes(recargar){
+  if(!S.admin)return;
+  const inp=$('#m-mes');if(!/^\d{4}-\d{2}$/.test(inp.value))inp.value=mesHoy();
+  const m=inp.value;
+  $('#inc-form').hidden=!(B&&B.addIncidencia);
+  if(!$('#inc-fecha').value||mesDe($('#inc-fecha').value)!==m)$('#inc-fecha').value=mesDe(hoy())===m?hoy():m+'-01';
+  const remoto=!!(B&&B.resumenMes);
+  if(remoto&&!recargar&&MES.mes===m&&MES.datos){setHtml($('#m-cuerpo'),htmlMes(m,MES.datos));return}
+  if(remoto&&MES.cargando)return;
+  MES.cargando=true;
+  try{const d=await datosMes(m);if($('#m-mes').value===m){MES.mes=m;MES.datos=d;setHtml($('#m-cuerpo'),htmlMes(m,d))}}
+  catch{setHtml($('#m-cuerpo'),'<p class="vacio">No se pudo cargar el resumen. Inténtalo de nuevo.</p>')}
+  finally{MES.cargando=false}
+}
+$('#m-mes').addEventListener('change',()=>pintarMes(true));
+document.addEventListener('click',async e=>{
+  const am=e.target.closest('[data-ames]');
+  if(am){const n=+am.dataset.ames;$('#m-mes').value=n===0?mesHoy():mesMas($('#m-mes').value||mesHoy(),n);return pintarMes(true)}
+  const ib=e.target.closest('[data-inc-borrar]');
+  if(ib){if(!armar(ib))return;ib.disabled=true;
+    try{await B.borrarIncidencia(ib.dataset.incBorrar);toast('Incidencia borrada.');await pintarMes(true)}catch{toast('No se pudo borrar la incidencia.');ib.disabled=false}}
+});
+$('#m-print').addEventListener('click',()=>{try{window.print()}catch{toast('No se pudo abrir la impresión.')}});
+$('#inc-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=$('#inc-fecha').value,t=$('#inc-turno').value,texto=$('#inc-texto').value.trim(),msg=x=>{$('#inc-msg').textContent=x};msg('');
+  if(!okFecha(f))return msg('Elige el día de la incidencia.');
+  if(texto.length<3)return msg('Escribe qué pasó.');
+  try{await B.addIncidencia({f,t,texto});$('#inc-texto').value='';toast('Incidencia guardada.');$('#m-mes').value=mesDe(f);await pintarMes(true)}
+  catch{msg('No se pudo guardar la incidencia. Inténtalo de nuevo.')}
+});
+
+/* ---------- Acceso del restaurante (Supabase) ---------- */
+function pintarPie(){
+  const supa=S.mode==='supa';
+  $('#pie').hidden=!supa;if(!supa)return;
+  $('#acceso').textContent=S.admin?'Cerrar sesión':'Acceso restaurante';
+  $('#sesion').hidden=!S.admin;$('#sesion').textContent=S.admin?S.sesion:'';
+}
+$('#acceso').addEventListener('click',async()=>{
+  if(S.admin){try{await B.salir();toast('Sesión cerrada.')}catch{toast('No se pudo cerrar la sesión.')}return}
+  $('#a-msg').textContent='';$('#afrm').reset();$('#adlg').showModal();$('#a-email').focus();
+});
+$('#adlg-x').addEventListener('click',()=>$('#adlg').close());
+$('#adlg').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#adlg').close()});
+$('#afrm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#a-email').value.trim(),pass=$('#a-pass').value,btn=$('#a-go');
+  if(!email||!pass){$('#a-msg').textContent='Escribe tu correo y tu contraseña.';return}
+  btn.disabled=true;btn.textContent='Entrando…';
+  try{await B.entrar(email,pass);$('#adlg').close();tab('admin');toast('Has entrado en el panel del restaurante.')}
+  catch(err){$('#a-msg').textContent=err&&err.code==='noadmin'?'Esta cuenta no tiene acceso al panel del restaurante.':'Correo o contraseña incorrectos.'}
+  finally{btn.disabled=false;btn.textContent='Entrar';$('#a-pass').value=''}
+});
+
+/* ---------- Arranque ---------- */
+async function init(){
+  $('#fecha').min=hoy();$('#fecha').value=hoy();$('#a-fecha').value=hoy();
+  setLang(LANG);
+  setTimeout(()=>{if(!S.ready){S.error=true;render()}},10000);
+  let db=null,user=null;
+  try{if(window.claude&&window.claude.use){db=await window.claude.use('db');user=await window.claude.use('user');try{S.assets=await window.claude.use('assets')}catch{S.assets=null}}}catch{}
+  let nube=null;
+  if(db&&user){try{if(await user.id())nube=backendNube(db,user)}catch{}}
+  if(!nube&&window.supabase&&window.supabase.createClient){
+    try{nube=backendSupa(window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY))}catch{}
+  }
+  B=nube||backendLocal();
+  await B.start();
+  $('#a-nombre').value=S.nombre;
+  $('#a-lugar').value=S.pres.lugar||'';$('#a-ig').value=S.pres.ig||'';$('#a-telc').value=S.pres.tel||'';$('#a-texto').value=S.pres.texto||'';
+  render();
+}
+init();
+})();
+</script>
+
+</body></html>
