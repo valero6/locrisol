@@ -50,6 +50,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 .aviso{padding:12px 14px;border-radius:12px;background:var(--warn-soft);color:var(--fg);border:1px solid var(--line);font-size:14px}
 .aviso.err{background:var(--bad-soft)}
+.aviso.especial{background:var(--accent-soft);border-color:var(--accent);font-weight:600;font-size:15px}
 
 .hero{display:flex;flex-direction:column;gap:14px;padding:6px 0 4px}
 .hero h2{font-size:clamp(34px,9vw,56px);letter-spacing:-.025em;font-weight:700}
@@ -373,8 +374,9 @@ input[type=password]{width:100%;min-height:48px;padding:10px 12px;border-radius:
       <button class="btn ghost" type="button" data-dia="0">Hoy</button>
       <button class="btn ghost" type="button" data-dia="1">Mañana</button>
     </div>
+    <p id="turnos-aviso" class="aviso especial" role="status" hidden></p>
     <div id="turnos" class="turnos"></div>
-    <p class="hint">La cena se sirve solo los viernes y los sábados.</p>
+    <p class="hint" id="hint-cena">La cena se sirve solo los viernes y los sábados.</p>
     <div id="platos-home" hidden>
       <h2 class="sec-title">Nuestros platos</h2>
       <p class="hint">Recomendaciones del chef Cristian y platos de temporada. Puedes elegir tu plato al hacer la reserva.</p>
@@ -604,7 +606,12 @@ const minutos=h=>{const [a,b]=h.split(':');return (+a)*60+(+b)};
 const ahoraMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const turnoDe=id=>TURNOS.find(t=>t.id===id);
-const abreEn=(t,f)=>!t.dias||!okFecha(f)||t.dias.includes(new Date(f+'T12:00:00').getDay());
+/* Días especiales: solo abren los turnos indicados, con su propio nombre y aviso. */
+const ESPECIALES={
+  '2026-12-31':{turnos:['cena'],nombres:{cena:'Gran Cena de Fin de Año'},aviso:'El 31 de diciembre solo hay Gran Cena de Fin de Año. Ese día no hay almuerzo ni comida.'}
+};
+const abreEn=(t,f)=>{const e=okFecha(f)&&ESPECIALES[f];if(e)return e.turnos.includes(t.id);return !t.dias||!okFecha(f)||t.dias.includes(new Date(f+'T12:00:00').getDay())};
+const nomTurno=(t,f)=>{const e=okFecha(f)&&ESPECIALES[f];return (e&&e.nombres&&e.nombres[t.id])||t.nombre};
 const turnosDe=f=>TURNOS.filter(t=>abreEn(t,f));
 const codigo=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const v=crypto.getRandomValues(new Uint8Array(6));for(const x of v)s+=a[x%a.length];return s};
 
@@ -636,7 +643,9 @@ const CA=new Map(Object.entries({
   'Foto del plato':'Foto del plat','Vista previa de la foto del plato':'Previsualització de la foto del plat','Quitar foto':'Treure la foto',
   'Solo para el día (opcional, vacío = todos los días)':'Només per al dia (opcional, buit = tots els dies)','Publicar ahora para los clientes':'Publicar ara per als clients',
   'Guardar plato':'Desar el plat','Cancelar edición':"Cancel·lar l'edició",
-  'Cerrar':'Tancar','Acceso restaurante':'Accés restaurant','Crear contraseña':'Crear contrasenya','Repite la contraseña':'Repeteix la contrasenya','Mínimo 8 caracteres. Te enviaremos un correo para confirmar la cuenta.':"Mínim 8 caràcters. T'enviarem un correu per confirmar el compte.",
+  'Cerrar':'Tancar','Acceso restaurante':'Accés restaurant','Gran Cena de Fin de Año':"Gran Sopar de Cap d'Any",'Reservar gran cena de fin de año':"Reservar gran sopar de cap d'any",
+  'El 31 de diciembre solo hay Gran Cena de Fin de Año. Ese día no hay almuerzo ni comida.':"El 31 de desembre només hi ha Gran Sopar de Cap d'Any. Aquell dia no hi ha esmorzar ni dinar.",
+  'Crear contraseña':'Crear contrasenya','Repite la contraseña':'Repeteix la contrasenya','Mínimo 8 caracteres. Te enviaremos un correo para confirmar la cuenta.':"Mínim 8 caràcters. T'enviarem un correu per confirmar el compte.",
   '¿Primera vez? Crea tu contraseña':'Primera vegada? Crea la teva contrasenya','Ya tengo contraseña: entrar':'Ja tinc contrasenya: entrar','Crear cuenta':'Crear el compte','Creando…':'Creant…',
   'La contraseña debe tener al menos 8 caracteres.':'La contrasenya ha de tenir almenys 8 caràcters.','Las dos contraseñas no coinciden.':'Les dues contrasenyes no coincideixen.',
   'Cuenta creada. Te hemos enviado un correo: ábrelo y pulsa el enlace para confirmarla. Después vuelve aquí y entra con tu contraseña.':"Compte creat. T'hem enviat un correu: obre'l i prem l'enllaç per confirmar-lo. Després torna aquí i entra amb la teva contrasenya.",
@@ -1293,11 +1302,13 @@ function pintarTurnos(){
     const meter=Array.from({length:20},(_,i)=>`<i class="${i<seg?'on':''}"></i>`).join('');
     const dis=st!=='abierto'||!puedeReservar();
     return `<article class="turno" style="--sc:var(--${t.id})">
-      <div class="t-head"><h3>${t.nombre}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
+      <div class="t-head"><h3>${esc(nomTurno(t,f))}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
       <p class="t-left ${st}">${textoEstado(st,left)}</p>
-      <button class="btn ghost" type="button" data-reservar="${t.id}" ${dis?'disabled':''}>Reservar ${t.nombre.toLowerCase()}</button>
+      <button class="btn ghost" type="button" data-reservar="${t.id}" ${dis?'disabled':''}>Reservar ${esc(nomTurno(t,f).toLowerCase())}</button>
     </article>`;
   }).join('');
+  const esp=okFecha(f)&&ESPECIALES[f];
+  $('#turnos-aviso').hidden=!esp;$('#hint-cena').hidden=!!esp;if(esp)$('#turnos-aviso').textContent=esp.aviso;
 }
 
 const ajId=(f,t)=>`AJ_${f}_${t}`;
@@ -1320,7 +1331,7 @@ function filaRes(r,{admin}){
   const com=(admin&&(r.e==='confirmada'||r.e==='asistio'))?paxHtml('r',r.rid,r.uid,r.n):`<span class="com" title="Comensales">${esc(r.n)}<small>${r.n===1?'persona':'personas'}</small></span>`;
   const nota=(r.plato?`<br>Plato: <strong>${esc(r.plato.nombre)}</strong> × ${esc(r.plato.cant)}`:'')+(r.notas?`<br>Nota: ${esc(r.notas)}`:'');
   const titulo=admin?esc(r.nombre):fmtCorto(r.f);
-  const sub=admin?`Tel. <strong>${esc(r.tel)}</strong> · Código ${esc(r.rid)}${nota}`:`${t?t.nombre:''} · Código ${esc(r.rid)}${nota}`;
+  const sub=admin?`Tel. <strong>${esc(r.tel)}</strong> · Código ${esc(r.rid)}${nota}`:`${t?esc(nomTurno(t,r.f)):''} · Código ${esc(r.rid)}${nota}`;
   return `<li class="res ${off?'off':''}"><div class="r-main">${titulo}</div><span class="pill ${esc(r.e)}">${ESTADOS[r.e]||esc(r.e)}</span><div class="r-chips"><span class="hora">${esc(r.h)}</span>${com}</div><div class="r-sub">${sub}</div>${acc}</li>`;
 }
 
@@ -1342,7 +1353,7 @@ function pintarAdmin(){
     const seg=Math.min(20,Math.ceil(used/5));
     const meter=Array.from({length:20},(_,i)=>`<i class="${i<seg?'on':''}"></i>`).join('');
     return `<div class="a-card" style="--sc:var(--${t.id})">
-      <div class="t-head"><h3>${t.nombre}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
+      <div class="t-head"><h3>${esc(nomTurno(t,f))}</h3><p class="t-hor">${t.ini} – ${t.fin}</p></div>
       <div class="num">${used}<span> / ${CAP} comensales</span></div>
       <div class="meter" aria-hidden="true">${meter}</div>
       ${ajHtml(f,t.id)}
@@ -1355,7 +1366,7 @@ function pintarAdmin(){
     const it=del.filter(r=>r.t===t.id).sort((a,b)=>a.h.localeCompare(b.h)||(a.creada||0)-(b.creada||0));
     const act=todasRes().filter(r=>r.f===f&&r.t===t.id&&r.e!=='cancelada');
     const cn=act.reduce((s,r)=>s+r.n,0);
-    return `<div class="grupo" style="--sc:var(--${t.id})"><h3>${t.nombre}<span class="hint">${act.length} ${act.length===1?'reserva':'reservas'} · ${cn} comensales</span></h3>${it.length?`<ul class="lista">${it.map(r=>filaRes(r,{admin:true})).join('')}</ul>`:'<p class="vacio">Sin reservas en este turno.</p>'}</div>`;
+    return `<div class="grupo" style="--sc:var(--${t.id})"><h3>${esc(nomTurno(t,f))}<span class="hint">${act.length} ${act.length===1?'reserva':'reservas'} · ${cn} comensales</span></h3>${it.length?`<ul class="lista">${it.map(r=>filaRes(r,{admin:true})).join('')}</ul>`:'<p class="vacio">Sin reservas en este turno.</p>'}</div>`;
   }).join('');
   $('#a-lista').innerHTML=total;
   const pm={};
@@ -1397,7 +1408,7 @@ function presuHtml(r,n){
 }
 function resumenGrupo(g){
   const t=turnoDe(g.t);
-  return `${fmtLargo(g.f)} · ${t?t.nombre:''} · ${esc(g.h)} aprox. · ${esc(g.n)} comensales · ${esc(g.tipo||'Evento')}${g.notas?`<br>Nota: ${esc(g.notas)}`:''}`;
+  return `${fmtLargo(g.f)} · ${t?esc(nomTurno(t,g.f)):''} · ${esc(g.h)} aprox. · ${esc(g.n)} comensales · ${esc(g.tipo||'Evento')}${g.notas?`<br>Nota: ${esc(g.notas)}`:''}`;
 }
 function cardCliente(x){
   const {g,r,e}=x,ids=`data-gid="${esc(x.gid)}" data-uid="${esc(x.uid)}"`;
@@ -1539,7 +1550,7 @@ function refrescarDialogo(){
   if(!D.t||est[D.t]!=='abierto'){D.t=(TURNOS.find(t=>est[t.id]==='abierto')||{}).id||null;D.h=null}
   $('#f-turnos').innerHTML=turnosDe(f).map(t=>{
     const st=est[t.id],left=Math.max(0,CAP-usedOf(f,t.id));
-    return `<label class="opt" style="--sc:var(--${t.id})"><input type="radio" name="turno" value="${t.id}" ${D.t===t.id?'checked':''} ${st!=='abierto'?'disabled':''}><span class="o-n">${t.nombre}</span><span class="o-h">${t.ini} – ${t.fin}</span><span class="o-s">${textoEstado(st,left).replace(' de '+CAP,'')}</span></label>`;
+    return `<label class="opt" style="--sc:var(--${t.id})"><input type="radio" name="turno" value="${t.id}" ${D.t===t.id?'checked':''} ${st!=='abierto'?'disabled':''}><span class="o-n">${esc(nomTurno(t,f))}</span><span class="o-h">${t.ini} – ${t.fin}</span><span class="o-s">${textoEstado(st,left).replace(' de '+CAP,'')}</span></label>`;
   }).join('');
   const t=D.t?turnoDe(D.t):null;
   const horas=t?horasLibres(f,t):[];
@@ -1598,7 +1609,7 @@ $('#frm').addEventListener('submit',async e=>{
     $('#frm').hidden=true;$('#ok').hidden=false;
     $('#ok-t').textContent=`Reserva confirmada, ${nombre}.`;
     $('#ok-cod').textContent=rec.id;
-    $('#ok-d').textContent=`${fmtLargo(rec.f)} · ${rec.h} · ${t.nombre} · ${rec.n} ${rec.n===1?'persona':'personas'}.${rec.plato?` Plato: ${rec.plato.nombre} × ${rec.plato.cant}.`:''} Guarda este código por si necesitas modificar la reserva.`;
+    $('#ok-d').textContent=`${fmtLargo(rec.f)} · ${rec.h} · ${nomTurno(t,rec.f)} · ${rec.n} ${rec.n===1?'persona':'personas'}.${rec.plato?` Plato: ${rec.plato.nombre} × ${rec.plato.cant}.`:''} Guarda este código por si necesitas modificar la reserva.`;
     $('#frm').reset();
     $('#ok-x').focus();
   }catch(err){
@@ -1663,7 +1674,7 @@ function horasGrupo(){
 }
 function opcionesGrupo(pref){
   const f=$('#g-fecha').value,sel=$('#g-turno'),cur=pref||sel.value,l=turnosDe(f);
-  sel.innerHTML=l.map(t=>`<option value="${t.id}">${t.nombre} (${t.ini}–${t.fin})</option>`).join('');
+  sel.innerHTML=l.map(t=>`<option value="${t.id}">${esc(nomTurno(t,f))} (${t.ini}–${t.fin})</option>`).join('');
   sel.value=l.some(t=>t.id===cur)?cur:l[0].id;
   horasGrupo();
 }
@@ -1687,7 +1698,7 @@ $('#gfrm').addEventListener('submit',async e=>{
   const f=$('#g-fecha').value,n=parseInt($('#g-n').value,10);
   const nombre=$('#g-nombre').value.trim(),tel=$('#g-tel').value.trim();
   if(!okFecha(f)||f<hoy())return msg('Elige un día a partir de hoy.');
-  if(!abreEn(turnoDe($('#g-turno').value),f))return msg('La cena solo se sirve los viernes y los sábados.');
+  if(!abreEn(turnoDe($('#g-turno').value),f))return msg(ESPECIALES[f]?ESPECIALES[f].aviso:'La cena solo se sirve los viernes y los sábados.');
   if(!(n>=GRUPO_MIN&&n<=CAP))return msg(`El grupo debe ser de ${GRUPO_MIN} a ${CAP} comensales.`);
   if(nombre.length<2)return msg('Escribe tu nombre.');
   if(!/^[0-9 +()\-]{9,20}$/.test(tel))return msg('Escribe un teléfono válido, por ejemplo 612 345 678.');
